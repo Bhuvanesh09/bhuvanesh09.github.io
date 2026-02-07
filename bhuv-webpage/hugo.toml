@@ -19,6 +19,7 @@ name = "Bhuvanesh Sridharan"
 bio = "ML Engineer at Sprinklr"
 
 mainSections = ["home", "posts"]
+tocMinHeadings = 3                                # minimum headings required to show TOC sidebar
 
 
 [menu]
@@ -28,6 +29,11 @@ main = [
     { name = "Publications", url = "/publications" },
 ]
 
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false
 
 [markup.goldmark.renderer]
 unsafe = true
