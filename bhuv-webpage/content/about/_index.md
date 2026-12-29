@@ -1,17 +1,17 @@
 +++
-description = "Hugo, the world's fastest framework for building websites"
+description = "About Bhuvanesh Sridharan"
 date = "2025-02-28"
-title = "About in yaml"
+title = "About"
 type = "about"
 layout = "aboutlayout"
 aliases = ["about-us", "contact"]
-author = "lee.so"
+author = "Bhuvanesh Sridharan"
 +++
 
 # 👋🏽 Hi, I'm Bhuvanesh.
 
-I'm a Machine Learning Engineer at Sprinklr, specializing in optimizing Large Language Models (LLMs) for large-scale deployment across various domains. At Sprinklr, I've also worked on Agentic Workflows and created insights from vast amounts of data using LLMs, all while minimizing hallucinations.
+I'm an AI Forward Deployed Engineer at Databricks, based in Bengaluru. My background is in compound AI systems, LLM optimization, and the infrastructure that runs machine learning in production.
 
-I graduated from IIIT Hyderabad, where I worked on projects involving Deep Reinforcement Learning, Graph Networks, and Computer Vision. My experience includes tackling complex problems in computational chemistry using advanced machine learning techniques. For more details about my research, visit [Publications](/publications).
+Before this, I was a Senior Product Engineer at Sprinklr, optimizing LLMs for large-scale deployment. At IIIT Hyderabad, I used deep reinforcement learning to work out the structure of molecules from their spectra, which you can read about in [Publications](/publications).
 
-Outside of work, I enjoy go-karting and consider myself pretty good at it. If you're up for a challenge, let's race! Recently, I've also rekindled my love for reading and am always looking for book recommendations. Feel free to share your favorites with me.
+I write short musings and longer treatises here. Outside of work, I enjoy go-karting and consider myself pretty good at it. If you're up for a challenge, let's race! I've also rekindled my love for reading, so send me your book recommendations.
