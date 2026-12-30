@@ -18,7 +18,7 @@ for (const address of addresses) {
       await expect(chart.locator(".main-svg").first(), "chart is drawn").toBeVisible();
 
     for (const video of await page.locator("video").all())
-      await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoWidth), "the video plays").toBeGreaterThan(0);
+      await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoWidth), "the browser can read the video").toBeGreaterThan(0);
 
     if (isExplainer(address)) {
       expect(await useEveryControl(page, ".xp"), "controls found").toBeGreaterThan(0);
