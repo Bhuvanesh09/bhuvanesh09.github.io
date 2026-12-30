@@ -1,7 +1,8 @@
 baseURL = 'https://bhuvanesh09.github.io'
 googleAnalytics = 'G-TJGSXWPJT4'
-languageCode = 'en-us'
+locale = 'en-us'
 title = "bhuv's notebook"
+capitalizeListTitles = false                       # show tags as typed: #python, not #Python
 theme = ["hugo-notice", "paper"]
 name = "Bhuvanesh"
 
@@ -32,3 +33,8 @@ main = [
 
 [markup.goldmark.renderer]
 unsafe = true
+
+# Newer Hugo refuses .html files under content/ unless told otherwise. The
+# explainers' piece.html files need them. This is the default list minus HTML.
+[security]
+allowContent = ['! ^text/org$']
