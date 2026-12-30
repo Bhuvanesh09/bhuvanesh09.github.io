@@ -7,6 +7,8 @@ export interface Page {
   url: string;
   ids: Set<string>;
   links: string[];
+  /** Pictures, videos and scripts, which a reader downloads without asking. */
+  downloads: string[];
   redirect: boolean;
   analyticsTags: number;
   rawMaths: boolean;
@@ -25,6 +27,8 @@ function readElement(element: Tree.Element, page: Page): void {
   for (const name of (attributes.get("class") ?? "").split(/\s+/).filter(Boolean)) page.classes.add(name);
   if (element.tagName === "meta" && attributes.get("http-equiv")?.toLowerCase() === "refresh") page.redirect = true;
 
+  const source = attributes.get("src");
+  if (source !== undefined) page.downloads.push(source);
   for (const link of [attributes.get("href"), attributes.get("src")]) {
     if (link === undefined) continue;
     page.links.push(link);
@@ -38,6 +42,7 @@ export function readPage(url: string, html: string): Page {
     url,
     ids: new Set(),
     links: [],
+    downloads: [],
     redirect: false,
     analyticsTags: 0,
     rawMaths: false,
@@ -107,6 +112,35 @@ export function checkClasses(pages: Page[], css: string): string[] {
   return [...problems.values()];
 }
 
+/** A colour or size name that nothing defines does nothing, without an error. */
+export function checkVariables(pages: Page[], css: string): string[] {
+  const all = [css, ...pages.map((page) => page.styles)].join("\n");
+  const defined = new Set(Array.from(all.matchAll(/(--[\w-]+)\s*:/g), (match) => match[1]));
+  const used = new Set(Array.from(all.matchAll(/var\(\s*(--[\w-]+)/g), (match) => match[1] ?? ""));
+  return [...used]
+    .filter((name) => !defined.has(name))
+    .map((name) => `var(${name}) is used, but nothing defines it. Colours are in assets/css/colours.css`);
+}
+
+const largest = 2_000_000;
+
+/** `sizeOf` gives the size in bytes of a file on this site, or undefined when there is none. */
+export function checkSizes(pages: Page[], sizeOf: (path: string) => number | undefined): string[] {
+  const problems = new Map<string, string>();
+  for (const page of pages) {
+    for (const link of page.downloads) {
+      const target = new URL(link, page.url);
+      const size = target.href.startsWith(siteUrl) ? sizeOf(decodeURIComponent(target.pathname)) : undefined;
+      if (size !== undefined && size > largest)
+        problems.set(
+          target.pathname,
+          `${target.pathname} is ${(size / 1e6).toFixed(1)} MB, the limit is ${largest / 1e6} MB. Use the image or video shortcode, or compress it`,
+        );
+    }
+  }
+  return [...problems.values()];
+}
+
 /** Addresses people may have saved. Each must stay a page or a redirect. */
 export function checkAddresses(published: string[], known: string[]): string[] {
   const now = published.filter((u) => !/^\/(tags|categories)\/|\/page\/\d+\/$|^\/404\.html$/.test(u));
@@ -133,6 +167,8 @@ if (import.meta.main) {
     report("site", [
       ...checkPages(pages, isFile),
       ...checkClasses(pages, css),
+      ...checkVariables(pages, css),
+      ...checkSizes(pages, (path) => (isFile(path) ? statSync(publicDir + path).size : undefined)),
       ...checkAddresses(
         pages.map((p) => p.url.replace(siteUrl, "/")),
         known,

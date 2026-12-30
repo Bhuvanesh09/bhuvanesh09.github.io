@@ -15,7 +15,6 @@ const post = z.strictObject({
   author: z.string().optional(),
   type: z.literal("posts").optional(),
   math: z.boolean().optional(),
-  plotly: z.boolean().optional(),
   weight: z.number().int().positive().optional(),
   draft: z.boolean().optional(),
 });

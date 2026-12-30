@@ -1,26 +1,13 @@
 /* The page frame, lists of posts, and post pages. One class per part, named after what it is. */
 
 :root {
-  --bg: #faf8f1;
-  --shade: rgb(0 0 0 / 3%);
-  --shade-hover: rgb(0 0 0 / 2%);
   --page-width: 48rem;
 }
 
-.dark {
-  --shade: rgb(255 255 255 / 8%);
-  --shade-hover: rgb(255 255 255 / 3%);
-}
-
 body {
-  background: var(--bg);
-  color: #000;
+  background: var(--paper);
+  color: var(--text);
   transition: all 0.2s ease-out;
-}
-
-.dark body {
-  background: rgb(0 0 0 / 90%);
-  color: #fff;
 }
 
 /* Set while the page first draws, so colours don't fade in. */
@@ -87,14 +74,9 @@ body {
   display: block;
   width: 1.25rem;
   height: 2px;
-  background: #000;
+  background: var(--text);
   content: "";
   transition: all 0.2s;
-}
-
-.dark .menu-toggle::before,
-.dark .menu-toggle::after {
-  filter: invert(100%);
 }
 
 .open {
@@ -124,13 +106,9 @@ body {
   justify-content: center;
   height: 100%;
   padding-bottom: 4rem;
-  background: var(--bg);
+  background: var(--menu);
   transition: all 0.2s;
   user-select: none;
-}
-
-.dark .site-menu {
-  background: #000;
 }
 
 .open .site-menu {
@@ -172,8 +150,7 @@ body {
     display: none;
   }
 
-  .site-menu,
-  .dark .site-menu {
+  .site-menu {
     visibility: visible;
     position: static;
     flex-direction: row;
@@ -260,7 +237,7 @@ main {
 .post-featured {
   display: inline-block;
   margin: 0 0 0.5rem 1px;
-  color: #ff3b2d;
+  color: var(--featured);
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -307,23 +284,13 @@ main {
 }
 
 .reading-pill-musing {
-  background: rgb(255 165 79 / 20%);
-  color: #b06b1a;
+  background: var(--orange-tint);
+  color: var(--orange-t);
 }
 
 .reading-pill-treatise {
-  background: rgb(147 112 219 / 25%);
-  color: #5a3d8a;
-}
-
-.dark .reading-pill-musing {
-  background: rgb(255 165 79 / 25%);
-  color: #ffc078;
-}
-
-.dark .reading-pill-treatise {
-  background: rgb(147 112 219 / 30%);
-  color: #c4a8f0;
+  background: var(--purple-tint);
+  color: var(--purple-t);
 }
 
 .pager {
@@ -338,16 +305,11 @@ main {
 .prose .btn {
   padding: 1rem 1.75rem;
   border-radius: 9999px;
-  background: #000;
-  color: #fff;
+  background: var(--button);
+  color: var(--button-text);
   font-size: 0.875rem;
   line-height: 1.25rem;
   text-decoration: none;
-}
-
-.dark .prose .btn {
-  background: #fff;
-  color: #000;
 }
 
 /* ---- Post pages ---- */
@@ -440,7 +402,8 @@ main {
   text-align: center;
 }
 
-.picture img {
+.picture :is(img, video) {
+  height: auto;
   margin: auto;
 }
 

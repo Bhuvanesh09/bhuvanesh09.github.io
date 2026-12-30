@@ -32,7 +32,7 @@ for (const dark of [false, true]) {
       await expect(page).toHaveScreenshot(`${address.replaceAll("/", "-")}${dark ? "dark" : "light"}.png`, {
         fullPage: true,
         maxDiffPixels: 50,
-        mask: [page.locator('img[src$=".gif"]')],
+        mask: [page.locator('img[src$=".gif"], video')],
         timeout: 4_000,
       });
     });

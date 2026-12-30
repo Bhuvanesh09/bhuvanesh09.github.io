@@ -8,7 +8,7 @@ export function byId<T extends Element>(id: string, kind: new () => T): T {
   return element;
 }
 
-/** The colour names in assets/css/explainers.css. Drawings use these, so they follow the dark mode switch. */
+/** The colour names in assets/css/colours.css. Drawings use these, so they follow the dark mode switch. */
 export type Colour =
   | "paper"
   | "ink"
