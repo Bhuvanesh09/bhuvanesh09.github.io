@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ with resources.Get "explainers.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+<article>
+  <header class="page-header xp-header">
+    <h1>{{ .Title }}</h1>
+    {{ partial "explainer-meta.html" . }}
+  </header>
+  <section class="xp not-prose">
+    {{ with .Resources.Get "piece.html" }}{{ .Content | safeHTML }}{{ else }}{{ errorf "%s has no piece.html" .Path }}{{ end }}
+    <p class="xp-next"><a href="{{ .Parent.RelPermalink }}">← All {{ lower .Parent.Title }}</a></p>
+  </section>
+</article>
+{{ end }}

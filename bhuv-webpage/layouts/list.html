@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1{{ if ne .Type "tags" }} class="list-title"{{ end }}>{{ if eq .Type "tags" }}#{{ end }}{{ .Title }}</h1>
+
+<section>{{ .Content }}</section>
+
+{{ $pages := union .RegularPages .Sections }}
+{{ partial "post-list.html" (.Paginate $pages.ByDate.Reverse) }}
+{{ end }}

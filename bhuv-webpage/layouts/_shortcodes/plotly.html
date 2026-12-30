@@ -1,0 +1,8 @@
+{{/* A Plotly chart from a JSON file: {{< plotly json="chart.json" height="400px" width="50vw" >}}. The page needs "plotly = true". */}}
+{{ $id := printf "chart-%d" .Ordinal }}
+<div id="{{ $id }}" class="plotly" style="height: {{ .Get "height" | default "200px" }}; width: {{ .Get "width" | default "800px" }}"></div>
+<script>
+  fetch({{ .Get "json" }})
+    .then((response) => response.json())
+    .then((chart) => Plotly.newPlot({{ $id }}, chart.data, chart.layout, { responsive: true }));
+</script>

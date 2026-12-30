@@ -1,0 +1,19 @@
+{{/* A page of post links. Takes a paginator. */}}
+{{ range $page := .Pages }}
+<section class="post-item">
+  {{ if gt .Weight 0 }}<span class="post-featured">Featured</span>{{ end }}
+  <h2>{{ .Title }}</h2>
+  <div class="post-meta">
+    <time>{{ .Date | time.Format ":date_medium" }}</time>
+    {{ with .Params.category }}<span class="reading-pill reading-pill-{{ . }}">{{ title . }} · {{ $page.ReadingTime }} min</span>{{ end }}
+  </div>
+  <a class="cover-link" href="{{ .Permalink }}">{{ .Title }}</a>
+</section>
+{{ end }}
+
+{{ if gt .TotalPages 1 }}
+<nav class="pager" aria-label="Pages">
+  {{ if .HasPrev }}<a class="btn" href="{{ .Prev.URL }}">← Prev Page</a>{{ end }}
+  {{ if .HasNext }}<a class="btn pager-next" href="{{ .Next.URL }}">Next Page →</a>{{ end }}
+</nav>
+{{ end }}

@@ -13,6 +13,7 @@
     "site": "node site.ts",
     "html": "html-validate --config htmlvalidate.json \"../bhuv-webpage/public/**/*.html\"",
     "browser": "playwright test",
+    "pictures": "playwright test --config pictures.config.ts",
     "check": "npm run types && npm run unit && npm run content && npm run build && npm run site && npm run html && npm run browser"
   },
   "devDependencies": {

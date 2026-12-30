@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article>
+  <section>{{ .Content }}</section>
+</article>
+
+<h1 class="recent-posts">Recent Posts:</h1>
+{{ $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{ partial "post-list.html" (.Paginate $posts.ByDate.Reverse) }}
+{{ end }}

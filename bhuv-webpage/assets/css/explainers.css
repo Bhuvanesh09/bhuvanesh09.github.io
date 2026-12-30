@@ -1,4 +1,4 @@
-/* Shared look for /explainers. Tokens come from custom.css, the linen page and the plot palette. */
+/* The look every explainer shares. */
 @font-face{font-family:'Junicode Math';src:url('../fonts/JunicodeVF-Roman.woff2') format('woff2');font-weight:300 700;font-stretch:75% 125%;font-display:swap}
 .xp{
   --paper:#faf8f1;--ink:#171717;--soft:#5d5b55;--line:#dcd8cb;--wash:#f1eee3;--raise:#fffdf7;
@@ -72,8 +72,9 @@
 @media(prefers-reduced-motion:reduce){.xp *{transition:none!important;animation:none!important}}
 
 /* page furniture */
-.xp-kind{background:rgba(147,112,219,.25);color:#5a3d8a}.xp-kind.still{background:rgba(255,165,79,.2);color:#8f550f}
-.dark .xp-kind{background:rgba(147,112,219,.3);color:#c4a8f0}.dark .xp-kind.still{background:rgba(255,165,79,.25);color:#ffc078}
+.xp-header{margin-bottom:2rem}.prose .xp-header h1{font-variant-numeric:lining-nums}
+.reading-pill-interactive{background:rgba(147,112,219,.25);color:#5a3d8a}.reading-pill-still{background:rgba(255,165,79,.2);color:#8f550f}
+.dark .reading-pill-interactive{background:rgba(147,112,219,.3);color:#c4a8f0}.dark .reading-pill-still{background:rgba(255,165,79,.25);color:#ffc078}
 .xp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 2rem;margin-top:2.5rem}
 @media(max-width:560px){.xp-list{grid-template-columns:minmax(0,1fr);gap:2.25rem}}
 .xp-item{position:relative}
@@ -81,7 +82,7 @@
 .xp-item .thumb svg{width:100%;height:100%}
 .xp-item h2{font-size:1.5rem;line-height:1.15;margin:0 0 .3rem}
 .xp-item p{font-size:1.05rem;line-height:1.45;margin:.45rem 0 0}
-.xp-item .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.875rem;line-height:1.4}
+.xp-item .post-meta{line-height:1.4}
 .xp-item a{position:absolute;inset:0;border-radius:.6rem}
 .xp-item:hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .xp-next{margin-top:4rem;font-size:1.05rem}

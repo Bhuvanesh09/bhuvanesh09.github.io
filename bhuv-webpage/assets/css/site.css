@@ -1,0 +1,454 @@
+/* The page frame, lists of posts, and post pages. One class per part, named after what it is. */
+
+:root {
+  --bg: #faf8f1;
+  --shade: rgb(0 0 0 / 3%);
+  --shade-hover: rgb(0 0 0 / 2%);
+  --page-width: 48rem;
+}
+
+.dark {
+  --shade: rgb(255 255 255 / 8%);
+  --shade-hover: rgb(255 255 255 / 3%);
+}
+
+body {
+  background: var(--bg);
+  color: #000;
+  transition: all 0.2s ease-out;
+}
+
+.dark body {
+  background: rgb(0 0 0 / 90%);
+  color: #fff;
+}
+
+/* Set while the page first draws, so colours don't fade in. */
+.not-ready * {
+  transition-property: none !important;
+}
+
+/* ---- Header ---- */
+
+.site-header {
+  display: flex;
+  max-width: var(--page-width);
+  height: 4.5rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.site-brand {
+  display: flex;
+  position: relative;
+  z-index: 50;
+  align-items: center;
+  margin-right: auto;
+}
+
+.site-title {
+  transform: translate(-1px, -1px);
+  font-family: "JunicodeVF";
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 1rem;
+  background: url("../theme.svg") left center / cover no-repeat;
+}
+
+.dark .theme-toggle {
+  background-position: right;
+  filter: invert(100%);
+}
+
+.menu-toggle {
+  display: flex;
+  position: relative;
+  z-index: 50;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 5rem;
+  height: 4.5rem;
+  margin-right: -2rem;
+}
+
+.menu-toggle::before,
+.menu-toggle::after {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  background: #000;
+  content: "";
+  transition: all 0.2s;
+}
+
+.dark .menu-toggle::before,
+.dark .menu-toggle::after {
+  filter: invert(100%);
+}
+
+.open {
+  overflow: hidden;
+}
+
+.open .menu-toggle::before {
+  width: 1.5rem;
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.open .menu-toggle::after {
+  width: 1.5rem;
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+/* On phones the menu waits below the screen and slides up. Hidden there, so Tab skips it. */
+.site-menu {
+  display: flex;
+  visibility: hidden;
+  position: fixed;
+  z-index: 40;
+  top: 100%;
+  right: 0;
+  left: 0;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: 4rem;
+  background: var(--bg);
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.dark .site-menu {
+  background: #000;
+}
+
+.open .site-menu {
+  visibility: visible;
+  top: 0;
+}
+
+.site-pages a {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 5rem;
+  text-align: center;
+}
+
+.site-social {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.site-social a {
+  width: 2rem;
+  height: 2rem;
+  background: center / cover no-repeat;
+  font-size: 0;
+}
+
+.dark .site-social {
+  filter: invert(100%);
+}
+
+@media (min-width: 1024px) {
+  .site-header {
+    justify-content: center;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-menu,
+  .dark .site-menu {
+    visibility: visible;
+    position: static;
+    flex-direction: row;
+    height: auto;
+    padding-bottom: 0;
+    background: none;
+    transition: none;
+  }
+
+  .site-pages,
+  .site-social {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0 0 0 1.75rem;
+  }
+
+  .site-pages a {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .site-social a {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+/* ---- Page and footer ---- */
+
+main {
+  position: relative;
+  max-width: var(--page-width);
+  min-height: calc(100% - 9rem);
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  max-width: var(--page-width);
+  height: 4.5rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  font-size: 0.9em;
+  opacity: 0.6;
+}
+
+.site-footer > div {
+  margin-right: auto;
+}
+
+.site-footer > a {
+  margin: 0 1.5rem;
+}
+
+/* ---- Lists of posts ---- */
+
+.prose .list-title {
+  margin-bottom: 4rem;
+}
+
+.prose .recent-posts {
+  margin-top: 4rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.post-item {
+  position: relative;
+  margin: 2.5rem 0;
+}
+
+.post-item:first-of-type {
+  margin-top: 0;
+}
+
+.post-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.post-featured {
+  display: inline-block;
+  margin: 0 0 0.5rem 1px;
+  color: #ff3b2d;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.prose .post-item h2 {
+  margin: 0;
+  padding-bottom: 0.25rem;
+  line-height: 1;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.post-meta time {
+  opacity: 0.6;
+}
+
+/* Makes the whole item clickable. */
+.cover-link {
+  position: absolute;
+  inset: 0;
+  font-size: 0;
+}
+
+.reading-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.reading-pill-musing {
+  background: rgb(255 165 79 / 20%);
+  color: #b06b1a;
+}
+
+.reading-pill-treatise {
+  background: rgb(147 112 219 / 25%);
+  color: #5a3d8a;
+}
+
+.dark .reading-pill-musing {
+  background: rgb(255 165 79 / 25%);
+  color: #ffc078;
+}
+
+.dark .reading-pill-treatise {
+  background: rgb(147 112 219 / 30%);
+  color: #c4a8f0;
+}
+
+.pager {
+  display: flex;
+  margin-top: 4rem;
+}
+
+.pager-next {
+  margin-left: auto;
+}
+
+.prose .btn {
+  padding: 1rem 1.75rem;
+  border-radius: 9999px;
+  background: #000;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-decoration: none;
+}
+
+.dark .prose .btn {
+  background: #fff;
+  color: #000;
+}
+
+/* ---- Post pages ---- */
+
+.page-header {
+  margin-bottom: 4rem;
+}
+
+.prose .page-header h1 {
+  margin: 0;
+  padding-bottom: 0.625rem;
+}
+
+.page-meta {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  opacity: 0.6;
+}
+
+.page-meta .dot {
+  margin: 0 0.25rem;
+}
+
+.page-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.prose .page-tags a {
+  margin: 0 0.375rem 0.375rem 0;
+  padding: 0.375rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--shade);
+  text-decoration: none;
+}
+
+.page-nav {
+  display: flex;
+  margin-top: 6rem;
+  border-radius: 0.5rem;
+  background: var(--shade);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.prose .page-nav a {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  padding: 1.5rem 0.75rem 1.5rem 1.5rem;
+  border-radius: 0.375rem 0 0 0.375rem;
+  font-family: "JunicodeVF";
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prose .page-nav .next {
+  justify-content: flex-end;
+  margin-left: auto;
+  padding: 1.5rem 1.5rem 1.5rem 0.75rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.prose .page-nav a:hover {
+  background: var(--shade-hover);
+}
+
+.page-nav .arrow {
+  margin-right: 0.375rem;
+}
+
+.page-nav .next .arrow {
+  margin: 0 0 0 0.375rem;
+}
+
+.giscus {
+  margin-top: 6rem;
+}
+
+/* ---- Small parts ---- */
+
+.picture {
+  text-align: center;
+}
+
+.picture img {
+  margin: auto;
+}
+
+.prose .not-found {
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 2rem;
+  bottom: 5rem;
+  left: 2rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  line-height: 1;
+}

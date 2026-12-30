@@ -1,0 +1,37 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ or .Description (.Summary | plainify) "A personal blog" }}">
+  <meta name="author" content="{{ or .Params.author site.Params.name }}">
+  <meta name="theme-color" content="#faf8f1">
+
+  {{ $sheets := slice "css/base.css" "css/prose.css" "css/site.css" "css/notice.css" }}
+  {{ if eq .Section "explainers" }}{{ $sheets = $sheets | append "css/explainers.css" }}{{ end }}
+  {{ range $sheets }}
+  {{ with resources.Get . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ end }}
+
+  {{ if .Params.plotly }}
+  <script
+    src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@1.58.5/plotly.min.js"
+    integrity="sha384-W7FXNbEY44RgDK8MunBe4gETSKi3Qo2bJAXX3PH8v5l3hdabFb9dbCIn3X69OFjX"
+    crossorigin="anonymous"
+  ></script>
+  {{ end }}
+  {{ if .Params.math }}{{ partial "math.html" . }}{{ end }}
+
+  <link rel="icon" href="{{ "favicon.ico" | absURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AlternativeOutputFormats }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ end }}
+  {{ hugo.Generator }}
+  {{ partial "schema.html" . }}
+  {{ partial "opengraph.html" . }}
+  {{ partial "twitter_cards.html" . }}
+  {{ if hugo.IsProduction }}{{ partial "google_analytics.html" . }}{{ end }}
+</head>

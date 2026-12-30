@@ -11,19 +11,23 @@ export interface Page {
   analyticsTags: number;
   rawMaths: boolean;
   loadsKatex: boolean;
+  classes: Set<string>;
+  styles: string;
 }
 
 const isElement = (node: Tree.Node): node is Tree.Element => "tagName" in node;
 
 export function readPage(url: string, html: string): Page {
-  const page: Page = { url, ids: new Set(), links: [], redirect: false, analyticsTags: 0, rawMaths: false, loadsKatex: false };
+  const page: Page = { url, ids: new Set(), links: [], redirect: false, analyticsTags: 0, rawMaths: false, loadsKatex: false, classes: new Set(), styles: "" };
   let text = "";
   const visit = (node: Tree.Node, isCode: boolean): void => {
     if (node.nodeName === "#text" && "value" in node && !isCode) text += node.value;
+    if (node.nodeName === "#text" && "value" in node && node.parentNode?.nodeName === "style") page.styles += node.value;
     if (isElement(node)) {
       const attribute = (name: string) => node.attrs.find((a) => a.name === name)?.value;
       const id = attribute("id");
       if (id) page.ids.add(id);
+      for (const name of (attribute("class") ?? "").split(/\s+/).filter(Boolean)) page.classes.add(name);
       if (node.tagName === "meta" && attribute("http-equiv")?.toLowerCase() === "refresh") page.redirect = true;
       for (const name of ["href", "src"]) {
         const value = attribute(name);
@@ -64,6 +68,23 @@ export function checkPages(pages: Page[], fileExists: (path: string) => boolean)
   return problems;
 }
 
+// Names that scripts and Hugo use, which need no style of their own.
+const unstyled = /^(plotly|giscus|not-prose|language-.+)$/;
+
+/** A class without a rule in any stylesheet is a style that silently does nothing. */
+export function checkClasses(pages: Page[], css: string): string[] {
+  const problems = new Map<string, string>();
+  const namesIn = (text: string) => new Set(Array.from(text.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), (match) => match[1]));
+  const shared = namesIn(css);
+  for (const page of pages) {
+    const own = namesIn(page.styles);
+    for (const name of page.classes)
+      if (!shared.has(name) && !own.has(name) && !unstyled.test(name) && !problems.has(name))
+        problems.set(name, `${page.url.replace(siteUrl, "/")} uses class "${name}", which no stylesheet has a rule for`);
+  }
+  return [...problems.values()];
+}
+
 /** Addresses people may have saved. Each must stay a page or a redirect. */
 export function checkAddresses(published: string[], known: string[]): string[] {
   const now = published.filter((u) => !/^\/(tags|categories)\/|\/page\/\d+\/$|^\/404\.html$/.test(u));
@@ -78,6 +99,7 @@ if (import.meta.main) {
   const pages = files.map((f) => readPage(siteUrl + f.replace(/index\.html$/, ""), readFileSync(publicDir + f, "utf8")));
   const isFile = (path: string) => existsSync(publicDir + path) && statSync(publicDir + path).isFile();
   const known = readFileSync(new URL("addresses.txt", import.meta.url), "utf8").split("\n").filter(Boolean);
+  const css = globSync("**/*.css", { cwd: publicDir }).map((f) => readFileSync(publicDir + f, "utf8")).join("\n");
   if (pages.length === 0) report("site", ["nothing is built yet, run npm run build first"]);
-  else report("site", [...checkPages(pages, isFile), ...checkAddresses(pages.map((p) => p.url.replace(siteUrl, "/")), known)]);
+  else report("site", [...checkPages(pages, isFile), ...checkClasses(pages, css), ...checkAddresses(pages.map((p) => p.url.replace(siteUrl, "/")), known)]);
 }

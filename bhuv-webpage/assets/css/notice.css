@@ -1,0 +1,42 @@
+/* The boxes made by layouts/_shortcodes/notice.html. */
+.notice {
+  --notice-text: #444;
+
+  margin-bottom: 24px;
+  padding: 18px;
+  border-radius: 4px;
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  line-height: 24px;
+}
+
+.notice-note { --notice-title-bg: #6be; --notice-bg: #e7f2fa; }
+.notice-info { --notice-title-bg: #fb7; --notice-bg: #fec; }
+.notice-tip { --notice-title-bg: #5a5; --notice-bg: #efe; }
+.notice-warning { --notice-title-bg: #c33; --notice-bg: #fee; }
+
+.dark .notice { --notice-text: #ddd; }
+.dark .notice-note { --notice-title-bg: #069; --notice-bg: #023; }
+.dark .notice-info { --notice-title-bg: #a50; --notice-bg: #420; }
+.dark .notice-tip { --notice-title-bg: #363; --notice-bg: #121; }
+.dark .notice-warning { --notice-title-bg: #800; --notice-bg: #400; }
+
+.notice p:last-child { margin-bottom: 0; }
+
+.notice .notice-title {
+  margin: -18px -18px 12px;
+  padding: 4px 18px;
+  border-radius: 4px 4px 0 0;
+  background: var(--notice-title-bg);
+  color: #fff;
+  font-weight: 700;
+}
+.notice-title svg {
+  display: inline-block;
+  position: relative;
+  top: 0.125em;
+  width: 1em;
+  height: 1em;
+  margin-right: 8px;
+  vertical-align: baseline;
+}

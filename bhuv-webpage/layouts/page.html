@@ -1,0 +1,31 @@
+{{ define "main" }}
+<article>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ if ne .Type "page" }}
+    <div class="page-meta">
+      {{ with .Date }}<time>{{ . | time.Format ":date_medium" }}</time>{{ end }}
+      {{ with .Params.author }}<span class="dot">&middot;</span> <span>{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <section>{{ .Content }}</section>
+
+  {{ with .Params.tags }}
+  <footer class="page-tags">
+    {{ range . }}<a href="{{ print (absURL "tags/") (urlize .) }}">{{ . }}</a>{{ end }}
+  </footer>
+  {{ end }}
+
+  {{ $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{ if in $posts . }}
+  <nav class="page-nav" aria-label="More posts">
+    {{ with $posts.Next . }}<a href="{{ .Permalink }}"><span class="arrow">←</span><span>{{ .Name }}</span></a>{{ end }}
+    {{ with $posts.Prev . }}<a class="next" href="{{ .Permalink }}"><span>{{ .Name }}</span><span class="arrow">→</span></a>{{ end }}
+  </nav>
+  {{ end }}
+
+  {{ partial "comments.html" . }}
+</article>
+{{ end }}
