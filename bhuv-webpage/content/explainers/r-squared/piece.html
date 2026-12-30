@@ -1,0 +1,192 @@
+<p class="lede">R² compares your model with guessing the average every time. It is the share of the squared error that your model removes.</p>
+
+<div class="stage wide split">
+  <div>
+    <div class="r2-fig" id="r2Box"><svg id="r2Plot" role="img" aria-label="Scatter plot of 60 points with a fitted line and the mean of y"></svg></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Fitted line</span><span><i style="background:var(--purple)"></i>Mean of y</span><span><i style="background:var(--orange)"></i>Residuals</span></div>
+  </div>
+  <div>
+    <div class="big" id="r2Big"><small>R² =</small> <span id="r2Val">0.69</span></div>
+    <div class="r2-bar" aria-hidden="true"><i id="r2Bar"></i></div>
+    <label for="r2Noise">Noise: <b id="r2NoiseLab">3.0</b></label>
+    <input id="r2Noise" type="range" min="0" max="12" step="0.1" value="3">
+    <div class="row" style="margin-top:.2rem">
+      <button type="button" class="main" id="r2Set">Set R² to 0.24</button>
+      <button type="button" id="r2New">New sample</button>
+    </div>
+    <p class="note r2-say" id="r2Say" aria-live="polite">At zero noise every point sits on the line.</p>
+    <div class="note" id="r2SegLab">Distances to draw</div>
+    <div class="row" id="r2Seg" role="group" aria-labelledby="r2SegLab" style="margin-top:.3rem">
+      <button type="button" data-m="res" aria-pressed="true">To the line</button>
+      <button type="button" data-m="tot" aria-pressed="false">To the mean</button>
+      <button type="button" data-m="" aria-pressed="false">Neither</button>
+    </div>
+    <dl class="kv">
+      <dt>Explained by the line</dt><dd id="r2Exp"></dd>
+      <dt>Left in the residuals</dt><dd id="r2Res"></dd>
+      <dt>Correlation r</dt><dd id="r2R"></dd>
+      <dt>Typical miss, against guessing the mean</dt><dd id="r2Rmse"></dd>
+    </dl>
+  </div>
+</div>
+<p class="note">60 points from y = 1.5x + noise, with x drawn uniformly from 0 to 10, fitted by ordinary least squares. The noise is Gaussian and the slider sets its standard deviation. A typical miss is the root mean square of the misses.</p>
+
+<h2>Two sets of misses</h2>
+<p>Start with a prediction that ignores x and says the <b class="r2-p">mean of y</b> for every point. Square each miss and add them up. That total is the variation there is to explain.</p>
+<p>Now do the same with your model's misses, the <b class="r2-o">residuals</b>. The fraction of the first total that has gone is R².</p>
+<div class="eq r2-eq"><span>R² = 1 − <span class="fr"><span class="r2-o">Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</span><span class="r2-p">Σ (y<sub>i</sub> − ȳ)²</span></span></span> <span>= 1 − <span class="fr"><span class="r2-o">SS<sub>res</sub></span><span class="r2-p">SS<sub>tot</sub></span></span></span></div>
+<p>Switch the plot between the two distances. When the distances to the line are much shorter than those to the mean, R² is close to 1. When they are about as long, it is close to 0.</p>
+<p>With one predictor and an intercept, R² is the square of the correlation between x and y. Any least squares fit with an intercept, scored on the data it was fitted to, has an R² between 0 and 1.</p>
+
+<h2>What an R² of 0.24 means</h2>
+<p>Suppose a model reports R² = 0.24 on the data it was fitted to. It accounts for 24% of the variance in the outcome, and the other 76% is still in the residuals. Set the plot to 0.24 to see it: the trend is visible, and the points scatter widely around it.</p>
+<p>Variance is in squared units, so 24% sounds like more than it is. Draw the average squared miss as a square, and its side is the typical miss. Taking 24% off the area takes only 13% off the side, because √0.76 ≈ 0.87.</p>
+<div class="stage r2-sq">
+  <svg viewBox="0 0 300 268" role="img" aria-label="A square of side 1 holding a smaller square of side 0.87. The smaller one has 76 percent of the area.">
+    <rect x="50" y="28" width="204" height="204" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)" stroke-width="2"/>
+    <rect x="50" y="54.2" width="177.8" height="177.8" fill="var(--orange)" fill-opacity=".35" stroke="var(--orange)" stroke-width="2"/>
+    <text x="60" y="46" font-size="16">24% removed</text>
+    <text x="139" y="149" text-anchor="middle" font-size="22" font-weight="700">76% left</text>
+    <path d="M50 20H254M50 15V25M254 15V25M50 241H227.8M50 236V246M227.8 236V246" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="152" y="13" text-anchor="middle" font-size="16">1</text>
+    <text x="139" y="262" text-anchor="middle" font-size="16">0.87</text>
+  </svg>
+  <dl class="kv">
+    <dt>Typical miss, guessing the mean</dt><dd>1</dd>
+    <dt>Typical miss, using the model</dt><dd>0.87</dd>
+    <dt>Reduction</dt><dd>13%</dd>
+    <dt>Correlation, if there is one predictor</dt><dd>±0.49</dd>
+  </dl>
+</div>
+<p>So for predicting any single case, a model at 0.24 narrows the error only modestly.</p>
+
+<h3>Is 0.24 good or bad?</h3>
+<p>No threshold works everywhere. It depends on what you compare it with.</p>
+<ul>
+  <li><b>By convention.</b> Cohen's benchmarks for the behavioural sciences call a correlation of 0.5 large, which is an R² of 0.25. With one predictor, 0.24 falls just short of that. With several predictors he used f² = R²/(1−R²), which is 0.32 here, between his medium (0.15) and large (0.35). He recommended these values only when you have no better basis.<sup><a href="#r2-src">1</a></sup></li>
+  <li><b>By field.</b> Outcomes with many unmeasured causes, such as one person's behaviour, health or a single stock's return, often give a low R² even when the model is right and useful. In a tightly controlled physical experiment, 0.24 would suggest something is broken. This is general knowledge and I have no study to cite for it.</li>
+  <li><b>By goal.</b> If you want to know whether x and y are associated, or how much y changes per unit of x, 0.24 can be plenty. With 60 points and one predictor it already gives p ≈ 0.00007 for the slope. If you need precise predictions for single cases, it is usually weak, because of that 13%.</li>
+</ul>
+<p>A single R² is also an estimate. At noise 7.7 the long-run value in this setup is 0.24, yet 90% of samples of 60 points land between about 0.10 and 0.40. Set the noise to 7.7 and press New sample a few times.</p>
+
+<h2>Four datasets with the same R²</h2>
+<p>Francis Anscombe published these in 1973.<sup><a href="#r2-src">2</a></sup> Their means, variances, correlations and fitted lines agree to about two decimal places, and so does R². The straight line is a fair summary of only the first.</p>
+<div class="stage wide r2-four" id="r2Four"></div>
+
+<h2>What R² leaves out</h2>
+<ul>
+  <li><b>Whether the model has the right shape.</b> Curvature, an outlier or one extreme x can all sit behind a respectable R². Plot the residuals.</li>
+  <li><b>Whether x causes y.</b> R² measures association in the data you have.</li>
+  <li><b>Whether it will hold on new data.</b> Add a predictor to a least squares model and R² on the fitted data never goes down, even if the predictor is pure noise. Adjusted R² penalises extra predictors. For prediction, check R² on held-out data. There it can be negative, which means the model did worse than guessing the held-out mean. scikit-learn's <code>r2_score</code> reports it that way.<sup><a href="#r2-src">3</a></sup></li>
+  <li><b>How wide a range of x you sampled.</b> At noise 2, the setup above has a long-run R² of 0.82 for x from 0 to 10. Sample only x from 4 to 6 and it falls to 0.16. The relationship and the noise are the same, but there is less spread in y to explain.</li>
+</ul>
+
+<div class="sources" id="r2-src">
+  <h2>Sources</h2>
+  <ol>
+    <li>Cohen, J. (1988). <i>Statistical Power Analysis for the Behavioral Sciences</i>, 2nd ed. The values and the caveat come from <a href="https://bpb-us-w2.wpmucdn.com/sites.gsu.edu/dist/2/9558/files/2023/03/Cohen-on-small-medium-and-large-effect-sizes.pdf">Roger Bakeman's memo quoting the book</a>.</li>
+    <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <i>The American Statistician</i>, 27(1), pp. 17 to 21. The data matches <a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet">Wikipedia's copy of the table</a>. The R² values are computed on this page.</li>
+    <li>scikit-learn documentation, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score">r2_score</a>.</li>
+  </ol>
+  <p>The figures for 0.24 are arithmetic. The spread between samples comes from 20,000 simulated samples.</p>
+</div>
+
+<style>
+.xp .r2-fig{position:relative;height:27rem}.xp .r2-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.xp .r2-bar{height:1.1rem;background:var(--orange);margin-top:.8rem}.xp .r2-bar i{display:block;height:100%;background:var(--blue)}
+.xp .r2-say{min-height:3em;margin:.6rem 0 .4rem}
+.xp .r2-o{color:var(--orange-t)}.xp .r2-p{color:var(--purple-t)}
+.xp .r2-eq{white-space:normal}.xp .r2-eq>span{display:inline-block;white-space:nowrap}
+.xp .r2-sq{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:1.5rem;align-items:center}
+.xp .r2-sq svg{width:100%;height:auto}
+.xp .r2-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.xp .r2-four figure{margin:0}.xp .r2-four svg{width:100%;height:auto;aspect-ratio:5/4}
+.xp .r2-four figcaption{font-size:.95rem;line-height:1.35;margin-top:.5rem}
+.xp .r2-four figcaption span{display:block;color:var(--soft)}
+@media(max-width:720px){.xp .r2-fig{height:17.5rem}.xp .r2-sq{grid-template-columns:minmax(0,1fr)}.xp .r2-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .9rem}}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=60,SLOPE=1.5,TARGET=.24,MAX=12;
+let seed=12,xs=[],z=[],noise=3,mode='res';
+
+function fit(xs,ys){
+  const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;
+  let sxy=0,sxx=0,tot=0,res=0;
+  xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2;tot+=(ys[i]-my)**2});
+  const b=sxy/sxx,a=my-b*mx;
+  xs.forEach((x,i)=>{res+=(ys[i]-a-b*x)**2});
+  return{a,b,my,r2:1-res/tot,r:sxy/Math.sqrt(sxx*tot)};
+}
+/* seeded, so the first picture is the same for everyone (mulberry32) */
+function rand(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const gauss=()=>Math.sqrt(-2*Math.log(1-rand()))*Math.cos(2*Math.PI*rand());
+function newSample(){xs=[];z=[];for(let i=0;i<N;i++){xs.push(rand()*10);z.push(gauss())}}
+const ysAt=s=>xs.map((x,i)=>SLOPE*x+s*z[i]);
+
+/* the noise that brings this very sample to the target, or null if none does */
+function noiseFor(target){
+  const lean=fit(xs,z).b;   // if the noise falls with x, R² reaches 0 and climbs again, so stop there
+  let lo=0,hi=lean<0?Math.min(99,-SLOPE/lean):99;if(fit(xs,ysAt(hi)).r2>target)return null;
+  for(let k=0;k<50;k++){const m=(lo+hi)/2;if(fit(xs,ysAt(m)).r2>target)lo=m;else hi=m}
+  return hi;
+}
+function setRange(){$('r2Noise').max=Math.max(MAX,Math.ceil(noise));$('r2Noise').value=noise}
+
+function draw(){
+  const svg=$('r2Plot'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const ys=ysAt(noise),f=fit(xs,ys),l=36,r=8,t=26,b=30;
+  // the axis holds everything this sample can show on the slider, so it stays put while you drag
+  const far=ysAt(+$('r2Noise').max),lo=Math.min(0,...far),hi=Math.max(SLOPE*10,...far);
+  const x=v=>l+v/10*(W-l-r),y=v=>H-b-(v-lo)/(hi-lo)*(H-t-b),p=v=>v.toFixed(1);
+  const step=[10,20,50,100,200].find(q=>(hi-lo)/q<=7);
+  const T=(X,Y,s,a)=>`<text x="${p(X)}" y="${p(Y)}" text-anchor="${a}" font-size="15" style="fill:var(--soft)">${s}</text>`;
+  const L=(x1,y1,x2,y2,c,w,more='')=>`<line x1="${p(x1)}" y1="${p(y1)}" x2="${p(x2)}" y2="${p(y2)}" stroke="var(--${c})" stroke-width="${w}" ${more}/>`;
+  let s='';
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+=L(l,y(v),W-r,y(v),'line',1)+T(l-7,y(v)+5,String(v).replace('-','−'),'end');
+  for(const v of[0,2,4,6,8,10])s+=T(x(v),H-b+20,v,v===10?'end':'middle');
+  s+=T(l,15,'y','start')+T(x(5),H-b+20,'x','middle');
+  if(mode)xs.forEach((v,i)=>{s+=L(x(v),y(ys[i]),x(v),y(mode==='tot'?f.my:f.a+f.b*v),mode==='tot'?'purple':'orange',2)});
+  s+=L(l,y(f.my),W-r,y(f.my),'purple',2.5,'stroke-dasharray="7 5"');
+  s+=L(x(0),y(f.a),x(10),y(f.a+f.b*10),'blue',4,'stroke-linecap="round"');
+  xs.forEach((v,i)=>{s+=`<circle cx="${p(x(v))}" cy="${p(y(ys[i]))}" r="4" fill="var(--ink)"/>`});
+  svg.innerHTML=s;
+}
+function update(say='At zero noise every point sits on the line.'){
+  const f=fit(xs,ysAt(noise)),r2=f.r2,R=Math.round(r2*100);
+  const pct=(share,round)=>share>0&&share<.005?'<1%':share<1&&share>=.995?'>99%':round+'%';
+  $('r2Val').textContent=(R/100).toFixed(2);$('r2Bar').style.width=(r2*100).toFixed(1)+'%';
+  $('r2NoiseLab').textContent=noise.toFixed(1);
+  $('r2Exp').textContent=pct(r2,R);$('r2Res').textContent=pct(1-r2,100-R);
+  $('r2R').textContent=f.r.toFixed(2).replace('-','−');
+  $('r2Rmse').textContent=Math.round((1-Math.sqrt(1-r2))*100)+'% smaller';
+  $('r2Say').textContent=say;
+  draw();
+}
+$('r2Noise').addEventListener('input',e=>{noise=+e.target.value;update()});
+$('r2New').addEventListener('click',()=>{newSample();setRange();update()});
+$('r2Set').addEventListener('click',()=>{
+  const s=noiseFor(TARGET);
+  if(s===null){update('No noise setting takes this sample down to 0.24, because its noise happens to rise too closely with x. Draw another.');return}
+  noise=s;setRange();
+  update(s>MAX?`This sample needs noise of ${s.toFixed(1)}, so the slider and the y axis now reach further.`:`This sample reaches 0.24 at noise ${s.toFixed(1)}.`);
+});
+$('r2Seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  for(const q of $('r2Seg').children)q.setAttribute('aria-pressed',q===b);draw()});
+
+/* Anscombe's quartet. The first three share their x values. */
+const X=[10,8,13,9,11,14,6,4,12,7,5];
+const four=[
+  ['Roughly linear',X,[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68]],
+  ['Curved',X,[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74]],
+  ['One outlier',X,[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73]],
+  ['One extreme x',[8,8,8,8,8,8,8,19,8,8,8],[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89]]];
+$('r2Four').innerHTML=four.map(([name,xs,ys])=>{
+  const f=fit(xs,ys),x=v=>(v-2)/18*200,y=v=>160-(v-2)/12*160,r2=f.r2.toFixed(2);
+  return`<figure><svg viewBox="0 0 200 160" role="img" aria-label="${name}, R squared ${r2}"><path d="M1 0V159H200" fill="none" stroke="var(--soft)" stroke-width="1.5"/><line x1="${x(2.4)}" y1="${y(f.a+f.b*2.4)}" x2="${x(20)}" y2="${y(f.a+f.b*20)}" stroke="var(--blue)" stroke-width="3.5"/>${xs.map((v,i)=>`<circle cx="${x(v)}" cy="${y(ys[i])}" r="5" fill="var(--ink)"/>`).join('')}</svg><figcaption>${name}<span>R² = ${r2}</span></figcaption></figure>`}).join('');
+
+newSample();update();
+XP.onSize($('r2Box'),draw);
+}
+</script>

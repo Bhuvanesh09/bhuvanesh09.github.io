@@ -1,0 +1,394 @@
+<p class="lede">Both cranks turn together here. The four-stroke fires once every two turns. The two-stroke fires on every turn, because it refills its cylinder while the piston is near the bottom.</p>
+
+<div class="stage wide" id="stage">
+  <div class="engines">
+    <div class="eng e4"><h2>Four-stroke</h2><div class="cut"><canvas id="cut4" role="img" aria-label="Cutaway of a four-stroke engine: two cams, an intake valve, an exhaust valve, piston, crank and oil sump"></canvas></div></div>
+    <div class="cap c4"><b id="name4"></b><p id="text4"></p><span class="note num" id="count4"></span></div>
+    <div class="eng e2"><h2>Two-stroke</h2><div class="cut"><canvas id="cut2" role="img" aria-label="Cutaway of a two-stroke engine: exhaust and transfer ports in the cylinder wall, a reed valve and a sealed crankcase"></canvas></div></div>
+    <div class="cap c2"><b id="name2"></b><p id="text2"></p><span class="note num" id="count2"></span></div>
+    <div class="ctl">
+      <div class="row"><button type="button" id="prev">Back</button><button type="button" id="play" class="main">Play</button><button type="button" id="next">Step</button></div>
+      <div class="row" id="speeds" role="group" aria-label="Speed"><button type="button" data-v="24" aria-pressed="false">Slow</button><button type="button" data-v="70" aria-pressed="true">Medium</button><button type="button" data-v="200" aria-pressed="false">Fast</button></div>
+    </div>
+    <div class="scrub"><label for="ang">Crank angle <b id="deg">0°</b></label><div><input id="ang" type="range" min="0" max="720" step="1" value="0"></div></div>
+  </div>
+  <div class="rows" id="rows" role="img" aria-label="Timeline of two crank turns. Four-stroke: intake, compression, power, exhaust, with one spark. Two-stroke: power, gas exchange and compression, twice over, with two sparks."></div>
+  <div class="key"><span><i style="background:var(--blue)"></i>Fresh fuel and air</span><span><i style="background:var(--burnt)"></i>Burnt gas</span><span><i style="background:var(--red)"></i>Burning, power</span><span><i class="tick"></i>Spark</span></div>
+  <div class="sr" id="say" aria-live="polite"></div>
+</div>
+<p class="note">The timeline runs through two full crank turns, 0° to 720°. You can drag on it too.</p>
+
+<h2>Five moments that explain the difference</h2>
+<p>Each button stops both engines at that point.</p>
+<div id="moments">
+  <div class="moment"><div><h3>The crankcase is a pump</h3><p>Going down, a two-stroke piston does two jobs: it makes power above and pressurises the next charge below. So its crankcase isn't an oil reservoir, as a four-stroke's is.<sup><a href="#src-4">4</a></sup></p></div><button type="button" data-a="60">Stop at 60°</button></div>
+  <div class="moment"><div><h3>The exhaust port sits higher</h3><p>The piston uncovers the exhaust port before the transfer port, so the burnt gas loses its pressure first.<sup><a href="#src-3">3</a></sup> Here the gap is 27° of crank turn.</p></div><button type="button" data-a="104">Stop at 104°</button></div>
+  <div class="moment"><div><h3>Fresh fuel slips out</h3><p>With both ports open, 15 to 40% of the fresh charge can leave unburnt, according to a World Bank report.<sup><a href="#src-4">4</a></sup> It is the main reason two-stroke motorcycles use more fuel.<sup><a href="#src-5">5</a></sup></p></div><button type="button" data-a="180">Stop at 180°</button></div>
+  <div class="moment"><div><h3>Valves give more control</h3><p>A four-stroke opens and shuts each side with its own cam, so it spends a whole stroke pushing burnt gas out and another drawing fresh mixture in. Here both valves are open together for only 40°,<sup><a href="#src-3">3</a></sup> and at this point each is open just a crack.</p></div><button type="button" data-a="10">Stop at 10°</button></div>
+  <div class="moment"><div><h3>The second spark</h3><p>The two-stroke is firing again. The four-stroke is still clearing its cylinder, and has an intake and a compression stroke to go before its next spark.</p></div><button type="button" data-a="702">Stop at 702°</button></div>
+</div>
+
+<h2>Twice the power strokes, but not twice the power</h2>
+<p>In theory a two-stroke of the same size and speed would make double. In practice some fresh mixture leaves with the exhaust, and the ports are open for less time than a valve would be, so each power stroke starts with less to burn.<sup><a href="#src-8">8</a></sup></p>
+<div class="stage">
+  <div class="bar"><div><span>Yamaha RX 100, two-stroke, 98.2 cc<sup><a href="#src-10">10</a></sup></span><b>11.2 hp</b></div><i style="width:100%"></i></div>
+  <div class="bar"><div><span>Hero Splendor+, four-stroke, 97.2 cc<sup><a href="#src-9">9</a></sup></span><b>7.9 hp</b></div><i style="width:70.6%"></i></div>
+</div>
+<p class="note">These two Indian 100 cc motorcycles show the direction, not a fair test. They are decades apart and tuned for different jobs. The RX 100 figure comes from Wikipedia, which gives no reference for it, so treat it as unconfirmed. Hero states 5.9 kW, which I converted.</p>
+
+<h2>What that means in practice</h2>
+<table class="stack"><thead><tr><th scope="col"><span class="sr">Aspect</span></th><th scope="col">Four-stroke</th><th scope="col">Two-stroke</th></tr></thead><tbody>
+  <tr><th scope="row">Power strokes</th><td data-l="Four-stroke">One every two crank turns.<sup><a href="#src-2">2</a>, <a href="#src-3">3</a></sup></td><td data-l="Two-stroke">One every crank turn.<sup><a href="#src-3">3</a></sup></td></tr>
+  <tr><th scope="row">Letting gas in and out</th><td data-l="Four-stroke">Valves, opened by a camshaft at half crank speed.<sup><a href="#src-1">1</a></sup></td><td data-l="Two-stroke">Holes in the cylinder wall that the piston covers and uncovers, often with a reed valve on the intake.<sup><a href="#src-3">3</a></sup></td></tr>
+  <tr><th scope="row">Moving parts</th><td data-l="Four-stroke">More: cams, valves and springs. One textbook counts nine major ones, and calls the construction heavier.<sup><a href="#src-3">3</a></sup></td><td data-l="Two-stroke">Three by the same count.<sup><a href="#src-3">3</a></sup> Lighter, smaller and simpler to maintain.<sup><a href="#src-4">4</a></sup></td></tr>
+  <tr><th scope="row">Oil</th><td data-l="Four-stroke">Sits in the sump and is reused. Only a small fraction burns.<sup><a href="#src-5">5</a></sup></td><td data-l="Two-stroke">Mixed with the fuel or fed in, used once and lost with the exhaust, which adds smoke.<sup><a href="#src-4">4</a></sup></td></tr>
+  <tr><th scope="row">Fuel use</th><td data-l="Four-stroke">Lower. The World Bank report puts four-strokes 10 to 20% ahead.<sup><a href="#src-4">4</a></sup> The ICCT review says up to 35%.<sup><a href="#src-5">5</a></sup></td><td data-l="Two-stroke">Higher, mainly from fresh mixture lost through the exhaust port.<sup><a href="#src-5">5</a></sup></td></tr>
+  <tr><th scope="row">Emissions</th><td data-l="Four-stroke">Much lower hydrocarbons and particulates. Carbon monoxide is similar.<sup><a href="#src-5">5</a></sup></td><td data-l="Two-stroke">Far higher hydrocarbons and particulates.<sup><a href="#src-5">5</a></sup> Lower nitrogen oxides.<sup><a href="#src-4">4</a>, <a href="#src-5">5</a></sup></td></tr>
+  <tr><th scope="row">On the road</th><td data-l="Four-stroke">The usual choice for road motorcycles in India. A 2012 report already had two-strokes down to about 6% of two-wheeler sales.<sup><a href="#src-6">6</a></sup></td><td data-l="Two-stroke">Still made for off-road use. KTM's first fuel-injected enduro bikes sprayed fuel into the transfer ports, with an oil pump and no pre-mixing.<sup><a href="#src-11">11</a></sup> Its 2024 models inject at the throttle body instead.<sup><a href="#src-12">12</a></sup></td></tr>
+</tbody></table>
+
+<h2>What is simplified here</h2>
+<ul>
+  <li><b>Valve timing</b> follows one textbook example: intake opens 10° before the top and stays open 235°, exhaust opens 60° before the bottom and stays open 270°.<sup><a href="#src-3">3</a></sup> Real engines differ.</li>
+  <li><b>Port timing</b> is 180° for the exhaust and 126° for the transfers. One tuning manual gives 180 to 182° for the exhaust of a 250 cc enduro engine at 8,000 rpm, and 124 to 128° for transfers at that speed.<sup><a href="#src-7">7</a></sup> The port heights are calculated from those angles.</li>
+  <li><b>Spark timing</b> is fixed at 20° before the top for both. For four-strokes one source says 20°,<sup><a href="#src-2">2</a></sup> another 30°.<sup><a href="#src-3">3</a></sup> I have no source for the two-stroke figure.</li>
+  <li><b>The reed valve</b> is really moved by pressure, not by crank angle. Its opening points here are my estimate.</li>
+  <li><b>The dots and the flame</b> are a picture, not a flow calculation. The share of blue dots in the two-stroke exhaust is illustrative.</li>
+  <li><b>Left out:</b> the tuned exhaust pipe, whose pressure waves can push escaping mixture back in. That is general knowledge, not from the sources here. Cam drive and cooling are left out too.</li>
+  <li>Piston, rod, crank, cam and valve positions are calculated from the crank angle. Proportions are chosen for clarity.</li>
+</ul>
+
+<div class="sources"><h2>Sources</h2>
+<ol>
+  <li id="src-1"><a href="https://www.grc.nasa.gov/www/K-12/airplane/timing.html">NASA Glenn Research Center, engine timing page</a> (cam speed)</li>
+  <li id="src-2"><a href="https://courses.washington.edu/engr100/Section_Wei/engine/UofWindsorManual/Four%20Stroke%20Cycle%20Engines.htm">University of Windsor manual, hosted by the University of Washington, "Four Stroke Cycle Engines"</a> (cycle, 20° spark, gas inertia)</li>
+  <li id="src-3"><a href="https://www.edgar.k12.wi.us/faculty/mreinders/Chapter%205%20%202%20and%204%20cycle%20engines.pdf">Small Gas Engines, Goodheart-Willcox, chapter 5</a> (valve angles, port order, reed valve, moving parts)</li>
+  <li id="src-4"><a href="https://www.esmap.org/sites/default/files/esmap-files/Rpt_improvingtwostroke21911.pdf">Kojima, Brandon and Shah, World Bank, 2000, "Improving Urban Air Quality in South Asia by Reducing Emissions from Two-Stroke Engine Vehicles"</a>, pages 2, 9 and 21 (fuel loss, oil, fuel use)</li>
+  <li id="src-5"><a href="https://theicct.org/sites/default/files/publications/managing_motorcycles.pdf">Kamakaté and Gordon, ICCT, 2009, "Managing Motorcycles"</a>, pages 14 and 18 (emissions, oil, fuel use)</li>
+  <li id="src-6"><a href="https://theicct.org/wp-content/uploads/2021/06/Iyer_two-three-wheelers_India_August2012.pdf">Iyer, ICCT, 2012, report on two- and three-wheelers in India</a>, page 36 (sales share)</li>
+  <li id="src-7">A. Graham Bell, "Two Stroke Performance Tuning", tables 3.1 and 3.2 (port durations)</li>
+  <li id="src-8"><a href="https://armyordnance.tpub.com/OD0610/Comparison-Of-Twostroke-Cycle-Engines-33.htm">US Army Ordnance course OD0610, "Principles of Automotive Engines"</a>, page 15 (why not double the power)</li>
+  <li id="src-9"><a href="https://www.heromotocorp.com/en-in/splendor-plus-xtec/">Hero MotoCorp, Splendor+ XTEC specifications</a> (power)</li>
+  <li id="src-10"><a href="https://en.wikipedia.org/wiki/Yamaha_RX_100">Wikipedia, "Yamaha RX 100"</a> (power, weaker source)</li>
+  <li id="src-11"><a href="https://press.ktm.com/News_Detail.aspx?id=49472&amp;">KTM press release on its transfer-port-injected two-strokes</a> (fuel injection)</li>
+  <li id="src-12"><a href="https://www.ktm.com/en-au/models/enduro/2-stroke/2024-ktm-300-exc.html">KTM, 2024 300 EXC model page</a> (throttle body injection)</li>
+</ol></div>
+
+<style>
+.xp{--burnt:#7a5a48;--oil:#d9bb6c;--cast:#e4dfd0;--metal:#cfcabc;--web:#a9a497;--dark:#171717}
+.dark .xp{--burnt:#b48b74;--oil:#927535;--cast:#34322e;--metal:#5d5a53;--web:#7d796f}
+.xp #stage{scroll-margin-top:.5rem}
+.xp .engines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"e4 e2" "c4 c2" "ctl ctl" "scr scr";gap:.8rem 1.5rem}
+.xp .e4{grid-area:e4}.xp .e2{grid-area:e2}.xp .c4{grid-area:c4}.xp .c2{grid-area:c2}
+.xp .eng h2{font-size:1.4rem;margin:0 0 .3rem;text-align:center}
+.xp .cut{position:relative;height:29.5rem}.xp .cut canvas{position:absolute;inset:0;width:100%;height:100%}
+.xp .cap{font-size:1rem;line-height:1.45;min-height:9.5rem}.xp .cap p{margin:.15rem 0 .4rem}
+.xp .ctl{grid-area:ctl;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem}.xp .ctl .row{margin:0;justify-content:center}
+.xp #play{min-width:5.6rem}
+.xp .scrub{grid-area:scr;display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:center}.xp .scrub label{margin:0}
+.xp .scrub input{width:calc(100% + 22px);margin-inline:-11px}
+.xp .rows{position:relative;touch-action:pan-y;cursor:pointer;font-size:1rem;line-height:1.3}
+.xp .rows h3{font-size:1.1rem;margin:.5rem 0 .3rem}
+.xp .line{display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:center;margin-bottom:.35rem}
+.xp .track{position:relative;height:1.7rem;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}
+.xp .seg{position:absolute;top:0;bottom:0;font-family:var(--math);font-size:.95rem;font-weight:500;line-height:1.7rem;text-align:center;white-space:nowrap;overflow:hidden;background:var(--cast);border-right:2px solid var(--wash)}
+.xp .seg.power{background:var(--red);color:var(--dark)}.xp .seg.fresh{background:var(--blue);color:var(--dark)}.xp .seg.burnt{background:var(--burnt);color:var(--paper)}
+.xp .seg.comp{text-align:left;padding-left:.15rem;font-size:.85rem}.xp .seg .short{display:none}
+.xp .spark{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+.xp .heads{position:absolute;inset:0 0 0 9.5rem;pointer-events:none}.xp .heads i{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--purple)}
+.xp .key i.tick{width:4px;height:1em;border-radius:0;background:var(--ink)}
+.xp .moment{display:grid;grid-template-columns:minmax(0,1fr) 8.6rem;gap:.3rem 2rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line)}
+.xp .moment h3{margin:0 0 .25rem}.xp .moment p{margin:0}
+.xp .bar{font-size:1rem;line-height:1.35}.xp .bar div{display:flex;justify-content:space-between;gap:1rem}
+.xp .bar+.bar{margin-top:1rem}.xp .bar i{display:block;height:1rem;margin-top:.3rem;background:var(--web)}.xp .bar b{white-space:nowrap;font-variant-numeric:lining-nums}
+.xp .stack :is(th,td){text-align:left;padding:.65rem 1.2rem .65rem 0}.xp .stack th:first-child{width:22%}
+@media(min-width:1024px){
+  .xp .engines{grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,3fr) minmax(0,2fr);column-gap:1rem;grid-template-areas:"e4 c4 e2 c2" "ctl ctl ctl ctl" "scr scr scr scr"}
+  .xp .cap{align-self:center;min-height:14rem}}
+@media(min-width:721px) and (max-height:760px){.xp .cut{height:24rem}}
+@media(max-width:720px){
+  .xp .engines{grid-template-areas:"e4 e2" "ctl ctl" "scr scr" "c4 c4" "c2 c2";gap:.7rem .5rem}
+  .xp .cut{height:19rem}.xp .cap{min-height:8rem}
+  .xp .scrub,.xp .line,.xp .moment,.xp .stack tr{display:block}.xp .heads{left:0}
+  .xp .scrub label{display:flex;justify-content:space-between}
+  .xp .line{margin-bottom:.45rem}.xp .line>div:first-child{position:relative;z-index:1;width:max-content;background:var(--wash)}.xp .seg .long{display:none}.xp .seg .short{display:inline}
+  .xp .seg.comp{padding-left:1px}.xp .spark{width:3px;margin-left:-1px}
+  .xp .moment button{margin-top:.7rem}
+  .xp .stack thead{display:none}.xp .stack tr{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .xp .stack :is(th,td){display:block;border:0;padding:.15rem 0}.xp .stack th:first-child{width:auto;font-size:1.15rem}
+  .xp .stack td::before{content:attr(data-l) ": ";font-weight:700}}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2,rad=d=>d*Math.PI/180,mod=(a,n)=>((a%n)+n)%n,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),frac=x=>x-Math.floor(x),lerp=(a,b,t)=>a+(b-a)*t;
+
+// Geometry in drawing units: crank radius, rod length, pin to crown, crank centre, cylinder head, bore left and right
+const R=44,L=165,HC=40,CX=160,CY=430,HEAD=167,BL=105,BR=215;
+const crown=t=>CY-(R*Math.cos(rad(t))+Math.sqrt(L*L-(R*Math.sin(rad(t)))**2))-HC;
+const TOP=crown(0),BOTTOM=crown(180);
+
+// Timing in crank degrees from top dead centre. Valves run on 720, everything in the two-stroke on 360.
+const INTAKE={open:-10,dur:235},EXHAUST={open:480,dur:270},LIFT=12,SPARK=340;
+const EX=[90,270],TR=[117,243],REED=[243,380]; // exhaust port, transfer port, reed valve
+const lift=(t,v)=>{const x=mod(t-v.open,720);return x<v.dur?LIFT*Math.sin(Math.PI*x/v.dur)**2:0};
+
+// Centre lines of the gas passages. Port heights follow from the port timing.
+const bez=(a,b,c,d,n=18)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t,f=k=>u**3*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t**3*d[k];return[f(0),f(1)]});
+const exTop=crown(EX[0]),trTop=crown(TR[0]),exMid=(exTop+BOTTOM)/2,trMid=(trTop+BOTTOM)/2;
+const PIPE={
+  in4:bez([-6,118],[90,118],[132,120],[132,170]),
+  ex4:bez([188,170],[188,120],[230,118],[326,118]),
+  ex2:bez([213,exMid],[250,exMid],[285,exMid+10],[328,exMid+12]),
+  tr2:[...bez([112,410],[84,398],[74,378],[74,345],10),...bez([74,315],[74,282],[72,trMid],[108,trMid],12)],
+  rd2:[[328,398],[222,398]]
+};
+function along(p,s){ // point and direction at share s of a path's length
+  const len=p.slice(1).map((q,i)=>Math.hypot(q[0]-p[i][0],q[1]-p[i][1]));
+  let q=clamp(s)*len.reduce((a,b)=>a+b);
+  for(let i=0;;i++){
+    if(q<=len[i]||i===len.length-1){const t=q/len[i],a=p[i],b=p[i+1];return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),Math.atan2(b[1]-a[1],b[0]-a[0])]}
+    q-=len[i]}
+}
+// Fixed, evenly spread gas dots: u, v place a dot, h decides the order in which dots appear and leave
+const DOTS=Array.from({length:46},(_,k)=>({u:frac(k*.6180339+.3),v:(k+.5)/46,h:frac(k*.7548777+.1)}));
+const CASE=Array.from({length:44},(_,k)=>({r:Math.sqrt((k+.5)/44),a:k*2.39996,h:frac(k*.7548777+.05)}));
+
+let col;
+const colours=()=>{col={};for(const n of['paper','ink','soft','wash','blue','orange','red','burnt','oil','cast','metal','web'])col[n]=XP.color(n)};
+
+// ---------- the parts that don't move, drawn once per size and theme ----------
+const still={};
+function castings(two,k,cv){
+  const dpr=window.devicePixelRatio||1,layer=document.createElement('canvas');layer.width=cv.width;layer.height=cv.height;
+  const g=layer.getContext('2d'),W=cv.width/dpr;
+  g.setTransform(k*dpr,0,0,k*dpr,(W-320*k)/2*dpr,20*k*dpr);g.lineJoin='round';
+  const path=(p,w)=>{g.lineWidth=w;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};
+  const edge=Math.max(1.5,1/k),rc=two?66:74;
+  const cavity=(e,c)=>{ // every cavity in one colour, grown by e on all sides
+    const up=Math.min(e,edge);g.fillStyle=g.strokeStyle=c;
+    g.fillRect(BL-e,HEAD-up,BR-BL+2*e,218+up);
+    g.beginPath();g.arc(CX,CY,rc+e,0,TAU);g.fill();
+    if(two){path(PIPE.ex2,BOTTOM-exTop+2*e);path(PIPE.tr2,BOTTOM-trTop+2*e);path(PIPE.rd2,34+2*e)}
+    else{g.beginPath();g.roundRect(98-e,470,124+2*e,48+e,8);g.fill();path(PIPE.in4,32+2*e);path(PIPE.ex4,32+2*e)}
+    if(e>=11){const x=e-11,y=two?126:98;g.fillRect(83-x,y-x,154+2*x,HEAD+3-y+x)} // cylinder head
+  };
+  cavity(11,col.cast);
+  g.globalCompositeOperation='source-atop'; // hatch the cut faces only
+  g.strokeStyle=col.soft;g.globalAlpha=.55;g.lineWidth=.9/k;g.beginPath();
+  for(let x=-560,d=Math.max(7,5/k);x<330;x+=d){g.moveTo(x,560);g.lineTo(x+580,-20)}
+  g.stroke();g.globalAlpha=1;
+  g.globalCompositeOperation='destination-over'; // from here each shape goes behind the ones before it
+  cavity(11+edge,col.ink);
+  const fins=[];for(let f=182;f<350;f+=14)fins.push([74,f,172,6]);
+  if(two)for(let f=92;f<124;f+=11)fins.push([86,f,148,5]);
+  g.fillStyle=col.metal;g.strokeStyle=col.ink;g.lineWidth=edge*1.4;
+  for(const f of fins){g.fillRect(...f);g.strokeRect(...f)}
+  g.globalCompositeOperation='source-over';
+  cavity(edge,col.ink);cavity(0,col.paper);
+  if(!two){g.fillStyle=col.oil;g.beginPath();g.roundRect(98,496,124,22,[0,0,8,8]);g.fill()}
+  return layer;
+}
+
+// ---------- one engine at crank angle t ----------
+function draw(two,t){
+  const cv=$(two?'cut2':'cut4'),{g,W,H}=XP.fit(cv);if(!W)return;
+  const k=Math.min(W/320,H/570),small=k<.72,fs=(small?14:16)/k,edge=Math.max(1.5,1/k);
+  const n=two?2:4,id=[cv.width,cv.height,col.ink].join();
+  if(still[n]?.id!==id)still[n]={id,layer:castings(two,k,cv)};
+  g.clearRect(0,0,W,H);g.drawImage(still[n].layer,0,0,W,H);
+  g.translate((W-320*k)/2,20*k);g.scale(k,k);g.lineJoin='round';
+
+  const deg=mod(t,two?360:720),y=crown(t),h=y-HEAD,rc=66;
+  const dot=(x,yy,c,a=1)=>{if(a<=.02)return;g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(x,yy,small?4:3.2,0,TAU);g.fill();g.globalAlpha=1};
+  const line=(p,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};
+  const solid=c=>{g.fillStyle=c;g.fill();g.strokeStyle=col.ink;g.lineWidth=edge;g.stroke()};
+
+  // gas in the cylinder. The flame spreads from the plug and is out by the time the exhaust opens.
+  const since=two?mod(deg-SPARK,360):deg-SPARK,out=two?110:140,burning=since>=0&&since<out;
+  const flame=burning?clamp(since/38)*130:0,glow=burning?clamp((out-since)/(out-45)):0;
+  g.save();g.beginPath();g.rect(BL,HEAD,BR-BL,h);g.clip();
+  if(flame)for(const[c,r]of[['red',1],['orange',.66]]){g.globalAlpha=.9*glow;g.fillStyle=col[c];g.beginPath();g.arc(CX,HEAD,flame*r,0,TAU);g.fill()}
+  g.globalAlpha=1;
+  for(const d of DOTS){
+    const x=BL+6+d.u*(BR-BL-12),yy=HEAD+4+d.v*Math.max(0,h-8);
+    const lost=d.u>.82&&d.u<.94;               // two-stroke: fresh mixture that escapes
+    const stale=two?d.u>=.94:d.h<.12;          // burnt gas that never leaves
+    let c=col.blue,a=1;
+    if(burning)c=stale||Math.hypot(x-CX,yy-HEAD)<flame?col.burnt:col.blue;
+    if(two){
+      if(deg<TR[1]){                           // from firing until the transfer port shuts
+        const front=clamp((deg-TR[0])/(TR[1]-TR[0]))*.94,blown=clamp((deg-EX[0])/30)*.45;
+        if(deg<TR[0]||d.u>=front){if(!burning)c=col.burnt;a=stale?1:lost&&deg<TR[0]?0:clamp((d.h-blown)/.06+.5)}
+      }else if(stale)c=col.burnt;
+      else if(lost)a=1-clamp((deg-TR[1])/(EX[1]-TR[1]));
+    }else{
+      const o=(d.h-.12)/.88,swept=(y-TOP)/(2*R);let v; // v: how much gas is in the cylinder
+      if(deg<SPARK)v=deg<180?.93*swept:lerp(.93,1,clamp((deg-180)/45));
+      else v=deg<EXHAUST.open?1.1:deg<540?lerp(1.1,.5,(deg-EXHAUST.open)/60):.5*swept;
+      if(stale||deg>=EXHAUST.open)c=col.burnt;
+      if(!stale)a=clamp((v-o)/.05);
+    }
+    dot(x,yy,c,a);
+  }
+  g.restore();
+
+  const turn=deg<REED[1]-360?deg+360:deg; // two-stroke angle counted so that the reed's opening is one stretch
+  if(two){ // fresh charge under the piston: fills through the reed, leaves through the transfer port
+    const full=turn>=REED[0]?lerp(.3,1,(turn-REED[0])/(REED[1]-REED[0])):turn<TR[0]?1:lerp(1,.3,(turn-TR[0])/(TR[1]-TR[0]));
+    const press=deg<TR[0]?deg/TR[0]:deg<TR[1]?1-(deg-TR[0])/(TR[1]-TR[0]):0,skirt=y+92;
+    g.save();g.beginPath();g.rect(BL,skirt,BR-BL,Math.max(0,385-skirt));g.moveTo(CX+rc,CY);g.arc(CX,CY,rc,0,TAU);g.clip();
+    g.globalAlpha=.1+.25*press;g.fillStyle=col.blue;g.fillRect(80,skirt,160,400);g.globalAlpha=1;
+    for(const d of CASE)dot(CX+Math.cos(d.a)*d.r*(rc-5),CY+Math.sin(d.a)*d.r*(rc-5),col.blue,clamp((full-d.h)/.06));
+    for(let i=0;i<14;i++)dot(BL+8+frac(i*.618)*94,skirt+4+(i+.5)/14*Math.max(0,372-skirt),col.blue,clamp((full-frac(i*.7548))/.06));
+    g.restore();
+  }
+
+  // gas moving through a passage that is open from a to b, now at x
+  const flow=(p,a,b,x,n,w,c)=>{if(x<=a||x>=b)return;const al=Math.min(1,(x-a)/10,(b-x)/10);
+    for(let i=0;i<n;i++){const q=along(p,frac(i/n+(x-a)/95)),j=(frac(i*.618+.2)-.5)*w;dot(q[0]-Math.sin(q[2])*j,q[1]+Math.cos(q[2])*j,c(i),al)}};
+  const arrow=(p,s,a,b,x)=>{const q=along(p,s);g.save();g.translate(q[0],q[1]);g.rotate(q[2]);g.globalAlpha=clamp(Math.min(x-a,b-x)/10);g.fillStyle=col.ink;
+    g.beginPath();[[12,0],[-2,-11],[-2,-4],[-13,-4],[-13,4],[-2,4],[-2,11]].forEach(v=>g.lineTo(...v));g.closePath();g.fill();g.restore()};
+  const fresh=()=>col.blue,spent=()=>col.burnt;
+  if(two){
+    const gap=clamp(Math.min(turn-REED[0],REED[1]-turn)/10)*13;
+    flow(PIPE.ex2,...EX,deg,12,24,i=>deg<TR[0]?col.burnt:deg<TR[1]?(i%4===1?col.blue:col.burnt):(i%3?col.blue:col.burnt));
+    flow(PIPE.tr2,...TR,deg,13,9,fresh);flow(PIPE.rd2,...REED,turn,9,18,fresh);
+    // reed petals, hinged at the pipe wall, tips meeting when shut
+    g.lineCap='round';for(const s of[-1,1])line([[282,398+s*17],[256,398+s*(1.5+gap)]],4,col.ink);g.lineCap='butt';
+    arrow(PIPE.ex2,.72,...EX,deg);arrow(PIPE.rd2,.2,...REED,turn);
+  }else{
+    const i=deg>=700?deg-720:deg;
+    flow(PIPE.in4,0,225,i,11,20,fresh);flow(PIPE.ex4,EXHAUST.open,720,deg,11,20,spent);
+    arrow(PIPE.in4,.2,0,225,i);arrow(PIPE.ex4,.8,EXHAUST.open,720,deg);
+  }
+
+  // piston and rings
+  g.beginPath();g.roundRect(BL+1,y,BR-BL-2,two?92:62,[5,5,2,2]);solid(col.metal);
+  g.fillStyle=col.ink;for(const r of two?[8,15]:[8,15,22])g.fillRect(BL+1,y+r,BR-BL-2,2.6);
+  // crank web, turned with the crankpin
+  g.save();g.translate(CX,CY);g.rotate(rad(t));
+  g.beginPath();g.arc(0,-R,13,Math.PI,0);g.lineTo(26,6);g.lineTo(56,10);g.arc(0,0,57,.18,Math.PI-.18);g.lineTo(-26,6);g.closePath();solid(col.web);
+  g.beginPath();g.arc(0,0,11,0,TAU);solid(col.metal);g.restore();
+  // connecting rod
+  const pin=[CX+R*Math.sin(rad(t)),CY-R*Math.cos(rad(t))],wrist=[CX,y+HC];
+  g.lineCap='round';line([pin,wrist],13+2*edge,col.ink);line([pin,wrist],13,col.cast);g.lineCap='butt';
+  for(const[p,r]of[[pin,11],[wrist,9]]){g.beginPath();g.arc(...p,r,0,TAU);solid(col.cast);g.fillStyle=col.ink;g.beginPath();g.arc(...p,r*.45,0,TAU);g.fill()}
+  // spark plug
+  const plug=two?100:112;
+  g.beginPath();g.roundRect(CX-4.5,plug-(two?42:40),9,44,3);solid(col.paper);
+  g.beginPath();g.rect(CX-6.5,plug,13,HEAD-plug);solid(col.metal);
+  g.fillStyle=col.ink;g.fillRect(CX-1.3,HEAD,2.6,4);
+  // valves, springs and cams. The cam is drawn from the lift curve, so the lobe really does push the valve.
+  if(!two)for(const[x,v]of[[132,INTAKE],[188,EXHAUST]]){
+    const d=lift(t,v);
+    g.strokeStyle=col.ink;g.lineWidth=Math.max(2,edge);g.beginPath();for(let i=0;i<=8;i++)g.lineTo(x+(i%2?9:-9),lerp(66+d,98,i/8));g.stroke();
+    g.beginPath();g.moveTo(x-3,60+d);g.lineTo(x+3,60+d);g.lineTo(x+3,150+d);g.quadraticCurveTo(x+5,161+d,x+20,164+d);g.lineTo(x+20,167+d);g.lineTo(x-20,167+d);g.lineTo(x-20,164+d);g.quadraticCurveTo(x-5,161+d,x-3,150+d);g.closePath();solid(col.metal);
+    g.beginPath();g.rect(x-11,63+d,22,4);solid(col.metal);
+    g.beginPath();for(let f=0;f<360;f+=5){const r=11+lift(2*f,v),q=rad(f-mod(t,720)/2);g.lineTo(x+r*Math.sin(q),49+r*Math.cos(q))}g.closePath();solid(col.web);
+    g.fillStyle=col.ink;g.beginPath();g.arc(x,49,3.5,0,TAU);g.fill();
+  }
+  if(since>=0&&since<13){g.beginPath();for(let i=0;i<16;i++){const r=i%2?6:15,q=i*TAU/16;g.lineTo(CX+r*Math.cos(q),HEAD+5+r*Math.sin(q))}g.closePath();solid(col.orange)}
+
+  // labels
+  g.font=XP.font(fs,600);
+  const label=(s,x,yy,al='left')=>{g.textAlign=al;g.lineWidth=fs*.35;g.strokeStyle=col.wash;g.strokeText(s,x,yy);g.fillStyle=col.ink;g.fillText(s,x,yy)};
+  if(two){
+    label('No valves, no cams',CX,small?34:44,'center');
+    label('Exhaust',318,exTop-16,'right');label('Transfer',2,trTop-26);
+    label(small?'Reed':'Reed valve',318,424+fs,'right');label(small?'Fuel, air, oil':'Fuel, air and oil in here',CX,small?536:530,'center');
+    if(!small)label('Spark plug',CX+12,74);
+  }else{
+    label(small?'Cams, half speed':'Cams turn at half crank speed',CX,small?12:14,'center');
+    label('Intake',2,84);label('Exhaust',318,84,'right');label(small?'Oil':'Oil sump',2,520);
+  }
+}
+
+// ---------- captions, each up to its first number in degrees ----------
+const C4=[
+  [30,'Intake, valves overlapping','Both valves are open for a moment. The exhaust valve is still closing as the intake valve starts to open.'],
+  [180,'Intake stroke','The piston falls and draws fresh fuel and air in past the open intake valve.'],
+  [225,'Compression, intake still open','The piston has turned upward, but the intake valve is still open. Incoming gas keeps flowing in by its own inertia.'],
+  [340,'Compression stroke','Both valves are shut. The rising piston squeezes the mixture into the top of the cylinder.'],
+  [360,'Spark','The plug fires just before the top, so the flame has time to spread.'],
+  [480,'Power stroke','Burning gas drives the piston down. This is the only one of the four strokes that makes power.'],
+  [540,'Power, exhaust valve opening','The exhaust valve opens before the bottom, and the remaining pressure starts to push burnt gas out.'],
+  [710,'Exhaust stroke','The rising piston pushes the burnt gas out. This stroke makes no power.'],
+  [720,'Exhaust, valves overlapping','The intake valve starts to open before the exhaust valve has shut.']];
+const C2=[
+  [90,'Power, with the crankcase squeezed','Burning gas drives the piston down. At the same time its underside squeezes the fresh mixture waiting in the crankcase.'],
+  [117,'Exhaust port opens first','The piston uncovers the higher port. Pressure drops before the fresh mixture is let in.'],
+  [243,'Transfer sweep','Fresh mixture shoots up from the crankcase and sweeps burnt gas out. Both ports are open, so some fuel escapes unburnt.'],
+  [270,'Exhaust port still open','The transfer port is covered, but the exhaust port is not. The rising piston can push some fresh mixture out.'],
+  [340,'Compression, with the crankcase refilling','Both ports are covered. The piston squeezes the mixture above it while drawing more in below, through the reed valve.'],
+  [360,'Spark','The plug fires just before the top, as it does on every turn.']];
+const STOPS=[10,60,104,180,256,345,420,464,510,620,702]; // where Step and Back stop
+
+// ---------- timeline, built from the same timing as the drawings ----------
+const comp='<span class="long">Compression</span><span class="short">Comp</span>',turns=f=>[0,360].flatMap(f);
+const ROWS=[
+  ['Four-stroke',[
+    ['Stroke',[[0,180,'Intake'],[180,360,'Compression','comp'],[360,540,'Power','power'],[540,720,'Exhaust']],[SPARK]],
+    ['Intake valve',[[0,INTAKE.open+INTAKE.dur,'open','fresh'],[720+INTAKE.open,720,'','fresh']]],
+    ['Exhaust valve',[[0,EXHAUST.open+EXHAUST.dur-720,'','burnt'],[EXHAUST.open,720,'open','burnt']]]]],
+  ['Two-stroke',[
+    ['Above the piston',turns(b=>[[b,b+EX[0],'Power','power'],[b+EX[0],b+EX[1],'Gas exchange'],[b+EX[1],b+360,comp,'comp']]),[SPARK,SPARK+360]],
+    ['Exhaust port',turns(b=>[[b+EX[0],b+EX[1],'open','burnt']])],
+    ['Transfer port',turns(b=>[[b+TR[0],b+TR[1],'open','fresh']])],
+    ['Reed valve',[[0,REED[1]-360,'','fresh'],[...REED,'open','fresh'],[REED[0]+360,720,'open','fresh']]]]]];
+const pc=a=>(a/7.2).toFixed(3)+'%';
+$('rows').innerHTML=ROWS.map(([name,lines])=>`<h3>${name}</h3>`+lines.map(([lab,segs,sparks=[]])=>
+  `<div class="line"><div>${lab}</div><div class="track">${segs.map(([a,b,s,c=''])=>`<div class="seg ${c}" style="left:${pc(a)};width:${pc(b-a)}">${s}</div>`).join('')}${sparks.map(a=>`<i class="spark" style="left:${pc(a)}"></i>`).join('')}</div></div>`).join('')).join('')+'<div class="heads"><i id="head"></i></div>';
+
+// ---------- run ----------
+let A=0,playing=!XP.still,speed=70,tween=null; // A: total crank angle since the start
+const put=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+const at=(list,a)=>list.find(r=>a<r[0]),now=()=>[at(C4,mod(A,720)),at(C2,mod(A,360))];
+function render(){
+  draw(false,A);draw(true,A);
+  const p=mod(A,720),d=Math.round(p),[f4,f2]=now();
+  put('name4',f4[1]);put('text4',f4[2]);put('name2',f2[1]);put('text2',f2[2]);
+  const count=n=>`${n} spark${n===1?'':'s'} in ${(A/360).toFixed(1)} turns`;
+  put('count4',count(Math.floor((A+720-SPARK)/720)));put('count2',count(Math.floor((A+360-SPARK)/360)));
+  put('deg',d+'°');$('ang').value=d;$('head').style.left=pc(p);
+  $('ang').setAttribute('aria-valuetext',`${d} degrees. Four-stroke: ${f4[1]}. Two-stroke: ${f2[1]}`);
+}
+const announce=()=>{const[f4,f2]=now();put('say',`Stopped at ${Math.round(mod(A,720))} degrees. Four-stroke: ${f4[1]}. Two-stroke: ${f2[1]}.`)};
+function setPlay(on){playing=on;tween=null;$('play').textContent=on?'Pause':'Play'}
+function glide(to){
+  setPlay(false);to=Math.max(0,to);
+  if(XP.still){A=to;render();announce()}
+  else tween={from:A,to,t:0,d:clamp(Math.abs(to-A)/220,.25,1.3)};
+}
+function step(dir){ // counted from a running glide's target, so quick presses add up
+  const from=tween?tween.to:A,base=Math.floor(from/720)*720,all=[-720,0,720].flatMap(o=>STOPS.map(s=>base+o+s)).filter(x=>x>=0);
+  glide((dir>0?all.find(x=>x>from+.5):all.filter(x=>x<from-.5).pop())??0);
+}
+const scrub=v=>{const base=Math.floor(A/720)*720;setPlay(false);A=base+clamp(v,0,719.99);render()};
+XP.loop($('stage'),dt=>{
+  if(tween){tween.t+=dt/tween.d;const e=clamp(tween.t);A=lerp(tween.from,tween.to,e*e*(3-2*e));if(e>=1){tween=null;announce()}}
+  else if(playing)A+=speed*dt;
+  else return;
+  render();
+});
+
+$('play').addEventListener('click',()=>{setPlay(!playing);if(!playing)announce()});
+$('next').addEventListener('click',()=>step(1));
+$('prev').addEventListener('click',()=>step(-1));
+$('ang').addEventListener('input',e=>scrub(+e.target.value));
+$('speeds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.v;
+  for(const x of $('speeds').children)x.setAttribute('aria-pressed',x===b)});
+$('moments').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $('stage').scrollIntoView({behavior:XP.still?'auto':'smooth',block:'start'});glide(Math.floor(A/720)*720+ +b.dataset.a)});
+const rows=$('rows'),pick=e=>{const t=rows.querySelector('.track').getBoundingClientRect();if(t.width)scrub((e.clientX-t.left)/t.width*720)};
+let drag=false;
+rows.addEventListener('pointerdown',e=>{drag=true;if(e.pointerType==='mouse')rows.setPointerCapture(e.pointerId);pick(e)});
+rows.addEventListener('pointermove',e=>{if(drag)pick(e)});
+for(const t of['pointerup','pointercancel'])rows.addEventListener(t,()=>{drag=false});
+
+colours();setPlay(playing);render();
+XP.onSize($('stage'),render);
+XP.onTheme(()=>{colours();render()});
+document.fonts?.ready.then(render);
+}
+</script>

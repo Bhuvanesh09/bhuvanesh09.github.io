@@ -25,6 +25,7 @@ mainSections = ["home", "posts"]
 main = [
     { name = "About", url = "/about" },
     { name = "Blogs", url = "/posts" },
+    { name = "Explainers", url = "/explainers" },
     { name = "Publications", url = "/publications" },
 ]
 
