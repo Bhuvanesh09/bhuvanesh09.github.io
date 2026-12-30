@@ -33,7 +33,8 @@ for (const dark of [false, true]) {
         fullPage: true,
         maxDiffPixels: 50,
         mask: [page.locator('img[src$=".gif"], video')],
-        timeout: 4_000,
+        // The first picture has to wait until a slow page stands still. A comparison that differs would wait the whole time.
+        timeout: process.env.SITE ? 15_000 : 4_000,
       });
     });
   }

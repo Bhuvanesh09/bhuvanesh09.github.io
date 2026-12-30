@@ -94,7 +94,7 @@ jobs:
           npm run build
           hugo --quiet --minify --source ../before/bhuv-webpage --baseURL https://bhuvanesh09.github.io/
       - name: Take the pictures before
-        run: SITE=../before/bhuv-webpage/public npm run pictures -- --update-snapshots
+        run: SITE=../before/bhuv-webpage/public npm run pictures -- --update-snapshots --retries 1
       - name: Compare with the pictures after
         run: |
           npm run pictures || true
