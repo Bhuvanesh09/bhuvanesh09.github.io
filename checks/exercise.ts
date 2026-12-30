@@ -6,7 +6,8 @@ export async function watch(page: Page): Promise<string[]> {
   page.on("pageerror", (error) => problems.push(`script error: ${error.message}`));
   page.on("console", (message) => {
     // A failed request is reported below with its address.
-    if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) problems.push(`console error: ${message.text()}`);
+    if (message.type() === "error" && !message.text().startsWith("Failed to load resource"))
+      problems.push(`console error: ${message.text()}`);
   });
   page.on("response", (response) => {
     if (response.status() >= 400) problems.push(`${response.status()} for ${response.url()}`);
@@ -16,7 +17,10 @@ export async function watch(page: Page): Promise<string[]> {
     if (!isAnalytics(request.url()) && reason !== "net::ERR_ABORTED") problems.push(`${reason} for ${request.url()}`);
   });
   // Test runs must not count as visits.
-  await page.route((url) => isAnalytics(url.href), (route) => route.abort());
+  await page.route(
+    (url) => isAnalytics(url.href),
+    (route) => route.abort(),
+  );
   return problems;
 }
 
@@ -59,9 +63,10 @@ export async function useEveryControl(page: Page, scope: string): Promise<number
 /** The text a reader sees in `scope`, drawings included. */
 export const readerText = (page: Page, scope: string): Promise<string> =>
   page.locator(scope).evaluate((element) => {
-    const copy = element.cloneNode(true) as Element;
-    for (const hidden of copy.querySelectorAll("script, style")) hidden.remove();
-    return copy.textContent ?? "";
+    const parts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let text = "";
+    while (parts.nextNode()) if (!parts.currentNode.parentElement?.closest("script, style")) text += parts.currentNode.nodeValue ?? "";
+    return text;
   });
 
 /** Text that shows a calculation went wrong. */

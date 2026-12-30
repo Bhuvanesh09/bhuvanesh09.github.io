@@ -7,12 +7,13 @@
     "exactOptionalPropertyTypes": true,
     "target": "ES2024",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
-    "module": "NodeNext",
+    "module": "ESNext",
     "types": ["node"],
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
-    "noEmit": true
+    "noEmit": true,
+    "moduleResolution": "bundler"
   },
-  "include": ["*.ts"]
+  "include": ["*.ts", "explainers/*.ts"]
 }

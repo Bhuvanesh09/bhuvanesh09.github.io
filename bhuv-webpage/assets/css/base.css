@@ -57,7 +57,7 @@ body {
 
 :is(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font-family: "JunicodeVF";
+  font-family: "JunicodeVF", serif;
   font-size: inherit;
   font-weight: inherit;
 }
@@ -88,7 +88,9 @@ a {
 }
 
 :is(code, kbd, samp, pre) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
   font-size: 1em;
 }
 

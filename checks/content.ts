@@ -69,6 +69,9 @@ export function checkFrontMatter(path: string, text: string): string[] {
 
 if (import.meta.main) {
   const root = `${hugoDir}content/`;
-  const files = globSync("**/*.md", { cwd: root }).sort();
-  report("content", files.flatMap((f) => checkFrontMatter(f, readFileSync(root + f, "utf8"))));
+  const files = globSync("**/*.md", { cwd: root }).toSorted();
+  report(
+    "content",
+    files.flatMap((f) => checkFrontMatter(f, readFileSync(root + f, "utf8"))),
+  );
 }

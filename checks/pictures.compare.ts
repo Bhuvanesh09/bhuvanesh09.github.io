@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { watch } from "./exercise.ts";
 
-const addresses = readFileSync(new URL("addresses.txt", import.meta.url), "utf8").split("\n").filter(Boolean);
+const addresses = readFileSync(new URL("addresses.txt", import.meta.url), "utf8")
+  .split("\n")
+  .filter(Boolean);
 
 for (const dark of [false, true]) {
   for (const address of addresses) {
