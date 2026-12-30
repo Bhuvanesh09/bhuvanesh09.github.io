@@ -12,9 +12,9 @@
         <h2>{{ .Title }}</h2>
         <div class="meta">
           <time class="opacity-60">{{ .Date | time.Format ":date_medium" }}</time>
-          <span class="reading-pill xp-kind{{ if ne .Params.kind "Interactive" }} still{{ end }}">{{ .Params.kind }}</span>
+          <span class="reading-pill xp-kind{{ if ne .Params.format "Interactive" }} still{{ end }}">{{ .Params.format }}</span>
         </div>
-        <p>{{ .Params.description }}</p>
+        <p>{{ .Description }}</p>
         <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}"></a>
       </div>
       {{ end }}
