@@ -53,7 +53,11 @@
 
   <!-- JS for Plotly -->
   {{ if .Params.plotly }}
-  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@1.58.5/plotly.min.js"
+    integrity="sha384-W7FXNbEY44RgDK8MunBe4gETSKi3Qo2bJAXX3PH8v5l3hdabFb9dbCIn3X69OFjX"
+    crossorigin="anonymous"
+  ></script>
   {{ end }}
   <!---->
 

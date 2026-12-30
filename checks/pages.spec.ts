@@ -12,6 +12,8 @@ for (const address of addresses) {
     await page.waitForLoadState("load");
     await expect(page.locator("main")).not.toBeEmpty();
 
+    for (const chart of await page.locator(".plotly").all()) await expect(chart.locator(".main-svg").first(), "chart is drawn").toBeVisible();
+
     if (isExplainer(address)) {
       expect(await useEveryControl(page, ".xp"), "controls found").toBeGreaterThan(0);
       expect(brokenText(await readerText(page, ".xp"))).toEqual([]);
