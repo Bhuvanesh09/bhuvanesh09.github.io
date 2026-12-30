@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $css := resources.Get "explainers.css" | minify }}
+<link rel="stylesheet" href="{{ $css.Permalink }}" />
+<article>
+  <h1 class="!my-0 pb-2.5">{{ .Title }}</h1>
+  <section class="xp not-prose">
+    <div class="intro">{{ .Content }}</div>
+    <div class="xp-list">
+      {{ range .RegularPages.ByDate.Reverse }}
+      <div class="xp-item">
+        <div class="thumb" aria-hidden="true">{{ with .Resources.Get "thumb.svg" }}{{ .Content | safeHTML }}{{ end }}</div>
+        <h2>{{ .Title }}</h2>
+        <div class="meta">
+          <time class="opacity-60">{{ .Date | time.Format ":date_medium" }}</time>
+          <span class="reading-pill xp-kind{{ if ne .Params.kind "Interactive" }} still{{ end }}">{{ .Params.kind }}</span>
+        </div>
+        <p>{{ .Params.description }}</p>
+        <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}"></a>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+</article>
+{{ end }}

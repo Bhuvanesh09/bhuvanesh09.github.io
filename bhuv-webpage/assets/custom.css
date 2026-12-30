@@ -98,3 +98,14 @@ html {
     background-color: rgba(147, 112, 219, 0.3);
     color: #c4a8f0;
 }
+
+/* four tabs: keep the site title on one line */
+header .font-semibold {
+    white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+    header .nav-wrapper nav {
+        margin-left: 1.75rem;
+    }
+}

@@ -1,0 +1,171 @@
+<p class="lede">With one server, random arrivals and random task lengths, a task waits on average ρ/(1−ρ) task lengths before you start it. ρ is the share of time you're busy.</p>
+
+<div class="stage wide split">
+  <div class="fig" id="curveBox"><svg id="curve" role="img" aria-label="Average wait against utilisation, with your setting marked"></svg></div>
+  <div>
+    <div class="note">Average wait, in task lengths</div>
+    <div class="big" id="mult">4.00×</div>
+    <label for="rho">Busy share ρ: <b id="rhoLab">0.80</b></label>
+    <input id="rho" type="range" min="0.05" max="0.99" step="0.01" value="0.80">
+    <div class="row" id="seg" role="group" aria-label="Task lengths" style="margin-top:.2rem">
+      <button type="button" data-c="1" aria-pressed="true">Random lengths</button>
+      <button type="button" data-c="0" aria-pressed="false">Fixed length</button>
+    </div>
+    <label for="hrs">Typical task, in hours</label>
+    <input id="hrs" type="number" min="0.1" step="0.5" value="2">
+    <dl class="kv">
+      <dt>Wait before you start</dt><dd id="rHrs">8.0 h</dd>
+      <dt>Wait plus the task itself</dt><dd id="rW">5.00×</dd>
+      <dt>Tasks in the system, L</dt><dd id="rL">4.00</dd>
+      <dt>Of those, waiting</dt><dd id="rLq">3.20</dd>
+      <dt>Chance a new task waits</dt><dd id="rPw">80%</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>The model: M/M/1</h2>
+<p>The formula isn't about busy systems in general. It is the exact result for one particular queue, which assumes:</p>
+<ul>
+  <li>Tasks arrive at random and independently, at average rate <span class="m">λ</span> (a Poisson process).</li>
+  <li>Each takes an exponentially distributed time, <span class="m">S = 1/μ</span> on average.</li>
+  <li>There is one server, first come first served, with unlimited waiting room, and nobody gives up.</li>
+</ul>
+<div class="eq">ρ = λ/μ = λS, &nbsp;with 0 ≤ ρ &lt; 1</div>
+<p>At ρ = 1 or above, work arrives at least as fast as you can clear it and the queue never settles.</p>
+<p>Why exponential? It is memoryless: how long a task has been running tells you nothing about how long it has left. So the number of tasks in the system describes the state completely, and that is what makes the next step work.</p>
+
+<h2>Count the tasks</h2>
+<p>Let state <span class="m">n</span> be the number of tasks in the system. An arrival moves you one station right, at rate λ. A completion moves you one left, at rate μ.</p>
+<div class="stage wide">
+  <div class="chain" id="chainBox"><svg id="chain" role="img" aria-label="A chain of states 0, 1, 2 and so on, joined by arrivals at rate lambda and completions at rate mu"></svg></div>
+  <div class="note" id="barsCap"></div>
+  <div class="qbars" id="bars"></div>
+</div>
+<p>In the long run you can't cross between two stations rightward more often than leftward, so the two flows match:</p>
+<div class="eq">λπ<sub>n</sub> = μπ<sub>n+1</sub>, &nbsp;so&nbsp; π<sub>n</sub> = ρ<sup>n</sup> π<sub>0</sub></div>
+<p>The probabilities add up to 1, and the geometric series 1 + ρ + ρ² + … adds up to 1/(1−ρ). So <span class="m">π<sub>0</sub> = 1−ρ</span>, and:</p>
+<div class="eq">π<sub>n</sub> = (1−ρ) ρ<sup>n</sup></div>
+<p>You are idle a share 1−ρ of the time, and an arriving task finds you busy with chance ρ.</p>
+
+<h2>Average the count</h2>
+<p>The average number of tasks in the system, <span class="m">L</span>, is the mean of that distribution. Differentiating the geometric series gives <span class="m">Σ nρ<sup>n</sup> = ρ/(1−ρ)²</span>, and one factor of 1−ρ cancels:</p>
+<div class="eq">L = (1−ρ) · <span class="fr"><span>ρ</span><span>(1−ρ)²</span></span> = <span class="fr"><span>ρ</span><span>1−ρ</span></span></div>
+<p>The 1−ρ underneath is your idle time. As it vanishes, nothing is left to drain the backlog.</p>
+
+<h2>Turn tasks into time</h2>
+<p>Little's law holds for almost any stable queue: the average number in the system is the arrival rate times the average time each spends there.</p>
+<div class="eq">L = λW, &nbsp;so&nbsp; W = <span class="fr"><span>ρ</span><span>λ(1−ρ)</span></span> = <span class="fr"><span>S</span><span>1−ρ</span></span></div>
+<p>Take away the time spent being served, and what remains is the wait in line:</p>
+<div class="eq">W<sub>q</sub> = W − S = S · <span class="fr"><span>ρ</span><span>1−ρ</span></span></div>
+
+<h2>Check it by simulation</h2>
+<p>Each task's wait is the previous task's wait, plus the previous task's length, minus the gap between their arrivals, and never below zero (the Lindley recursion). This runs it at the settings you chose above.</p>
+<div class="stage">
+  <dl class="kv" style="margin-top:0">
+    <dt>Formula</dt><dd id="sTheory">4.00</dd>
+    <dt>Simulated average</dt><dd id="sMean">–</dd>
+    <dt>Lowest and highest run</dt><dd id="sRange">–</dd>
+  </dl>
+  <div class="row"><button type="button" class="main" id="run">Run 5 × 300,000 tasks</button></div>
+</div>
+<p>Above about 95% the runs disagree with each other. The queue takes a very long time to settle and swings widely while it does.</p>
+
+<h2>Variability matters as much as load</h2>
+<p>Kingman's approximation covers other arrival patterns and task lengths. Each <span class="m">c²</span> is a variance divided by a squared mean: 1 for exponential, 0 for perfectly regular.</p>
+<div class="eq">W<sub>q</sub> ≈ S · <span class="fr"><span>ρ</span><span>1−ρ</span></span> · <span class="fr"><span>c<sub>a</sub>² + c<sub>s</sub>²</span><span>2</span></span></div>
+<p>With random arrivals this is the Pollaczek–Khinchine formula and is exact. Fixed-length tasks halve the wait. If arrivals are perfectly regular too, nobody waits at any ρ below 1. That's why an assembly line can run close to full and an emergency room can't.</p>
+<table id="tbl"></table>
+
+<h2>What the formula doesn't tell you</h2>
+<p>I worked this out after reading a post that said to keep yourself below 80% booked. Its numbers hold for this model: waits of 4, 9 and 49 task lengths at 80%, 90% and 98%. Some of what people hang on them doesn't follow.</p>
+<ul>
+  <li><b>80% isn't a law.</b> The safe level depends on how unpredictable the work is.</li>
+  <li><b>You aren't an M/M/1 server.</b> You can drop, batch and reprioritise, and people stop sending work when you're visibly swamped. All of that flattens the curve.</li>
+  <li><b>It says nothing about mistakes.</b> Error rates may well rise with load, but this maths doesn't show it.</li>
+  <li><b>Traffic jams and idle cash are only analogies.</b> Each has its own mechanism.</li>
+</ul>
+<p>For what the curve does to a person's calendar, see <a href="../leave-20-percent-empty/">Leave 20% empty</a>.</p>
+
+<style>
+.xp .fig{position:relative;min-height:22rem}.xp .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.xp .chain{position:relative;height:10.5rem}.xp .chain>svg{position:absolute;inset:0;width:100%;height:100%}
+.xp .qbars{display:grid;gap:.25rem;margin-top:.6rem;font-size:.95rem;line-height:1.3;font-variant-numeric:lining-nums tabular-nums}
+.xp .qbars div{display:grid;grid-template-columns:3rem minmax(0,1fr) 3.6rem;gap:.6rem;align-items:center}
+.xp .qbars i{display:block;height:.8rem;background:var(--blue)}.xp .qbars b{text-align:right;font-weight:400}
+@media(max-width:720px){.xp .fig{min-height:18rem}}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+let rho=.8,cs2=1,S=2;
+const wait=r=>r/(1-r),k=()=>(1+cs2)/2;
+const f=x=>x>=100?x.toFixed(0):x>=10?x.toFixed(1):x.toFixed(2);
+const time=h=>h>=48?(h/24).toFixed(1)+' days':h.toFixed(1)+' h';
+
+function drawCurve(){
+  const svg=$('curve'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const l=34,r=14,t=30,b=44,Y=50,x=v=>l+v*(W-l-r),y=v=>H-b-Math.min(v,Y)/Y*(H-t-b);
+  const path=g=>{let d='';for(let i=0;i<=400;i++){const q=i/400*.995,v=g(q);d+=(i?'L':'M')+x(q).toFixed(1)+' '+y(v).toFixed(1);if(v>Y)break}return d};
+  const T=(X,Y,s,a='middle',z='')=>`<text x="${X}" y="${Y}" text-anchor="${a}" font-size="15" style="${z}">${s}</text>`,soft='fill:var(--soft)';
+  let s='';
+  for(const v of[0,10,20,30,40,50])s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`+T(l-7,y(v)+5,v,'end',soft);
+  for(const v of[0,.25,.5,.75,1])s+=T(x(v),H-b+20,Math.round(v*100)+'%',v===1?'end':'middle',soft);
+  s+=T(l+(W-l-r)/2,H-4,'Busy share ρ')+T(l,16,'Wait, in task lengths','start');
+  if(cs2!==1)s+=`<path d="${path(wait)}" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  s+=`<path d="${path(q=>wait(q)*k())}" fill="none" stroke="var(--${cs2===1?'purple':'orange'})" stroke-width="4" stroke-linecap="round"/>`;
+  const v=wait(rho)*k(),X=x(rho),Yv=y(v),end=X>W*.45;
+  s+=`<line x1="${X}" x2="${X}" y1="${y(0)}" y2="${Yv}" stroke="var(--ink)" stroke-dasharray="2 4"/><circle cx="${X}" cy="${Yv}" r="8" fill="var(--ink)"/>`;
+  s+=T(X+(end?-15:15),Math.max(Yv-6,t+16),`${f(v)}× at ${Math.round(rho*100)}%`,end?'end':'start','font-weight:700;font-size:18px;paint-order:stroke;stroke:var(--wash);stroke-width:5px');
+  svg.innerHTML=s;
+}
+function drawChain(){
+  const svg=$('chain'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const n=W<420?3:W<640?5:7,R=17,pad=R+4,step=(W-2*pad-24)/n,c=H/2;
+  let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+  s+=`<line x1="${pad}" x2="${W-26}" y1="${c}" y2="${c}" stroke="var(--blue)" stroke-width="6"/>`;
+  for(let i=0;i<=n;i++){const a=pad+i*step,b=a+step,p=rho**i;
+    if(i<n){const arc=(p,q,d)=>`<path d="M${p} ${c+d*(R+5)}Q${(a+b)/2} ${c+d*(R+34)} ${q} ${c+d*(R+5)}" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/>`;
+      s+=arc(a+6,b-6,-1)+arc(b-6,a+6,1)+`<text x="${(a+b)/2}" y="${c-R-26}" text-anchor="middle" font-size="19">λ</text><text x="${(a+b)/2}" y="${c+R+38}" text-anchor="middle" font-size="19">μ</text>`}
+    s+=`<circle cx="${a}" cy="${c}" r="${R}" fill="var(--wash)" stroke="var(--ink)" stroke-width="2"/><circle cx="${a}" cy="${c}" r="${R-3}" fill="var(--blue)" fill-opacity="${(.7*p).toFixed(2)}"/><text x="${a}" y="${c+6}" text-anchor="middle" font-size="17" font-weight="700">${i}</text>`}
+  s+=`<text x="${W}" y="${c+5}" text-anchor="end" font-size="20">…</text>`;
+  svg.innerHTML=s;
+}
+function bars(){
+  const rows=[];for(let i=0;i<8;i++)rows.push([i,(1-rho)*rho**i]);rows.push(['8+',rho**8]);
+  const m=Math.max(...rows.map(r=>r[1]));
+  $('bars').innerHTML=rows.map(([l,p])=>`<div><span class="m">${l}</span><span><i style="width:${(p/m*100).toFixed(1)}%"></i></span><b>${(p*100).toFixed(1)}%</b></div>`).join('');
+  $('barsCap').textContent=`Chance of finding n tasks in the system at ρ = ${rho.toFixed(2)}, with random task lengths`;
+}
+function table(){
+  $('tbl').innerHTML='<thead><tr><th>Busy</th><th>Random lengths</th><th>Fixed length</th></tr></thead><tbody>'+[.5,.7,.8,.9,.95,.98].map(r=>{const w=wait(r);return`<tr><td>${Math.round(r*100)}%</td><td>${f(w)}× <span class="note">${time(w*S)}</span></td><td>${f(w/2)}× <span class="note">${time(w/2*S)}</span></td></tr>`}).join('')+'</tbody>';
+}
+function update(){
+  const v=wait(rho)*k();
+  $('mult').textContent=f(v)+'×';$('rhoLab').textContent=rho.toFixed(2);
+  $('rHrs').textContent=time(v*S);$('rW').textContent=f(v+1)+'×';
+  $('rL').textContent=f(rho*(1+v));$('rLq').textContent=f(rho*v);$('rPw').textContent=Math.round(rho*100)+'%';
+  $('sTheory').textContent=f(v);$('sMean').textContent=$('sRange').textContent='–';
+  drawCurve();drawChain();bars();table();
+}
+function sim(r,fixed,N,seed){
+  let s=seed;const u=()=>(s=s*16807%2147483647)/2147483647;
+  let w=0,sum=0,c=0;const warm=N/10;
+  for(let i=0;i<N;i++){if(i>=warm){sum+=w;c++}
+    w=Math.max(0,w+(fixed?1:-Math.log(1-u()))+Math.log(1-u())/r)}
+  return sum/c;
+}
+let seed=12345;
+function run(){
+  const o=[0,1,2,3,4].map(()=>sim(rho,cs2===0,300000,seed=(seed*48271)%2147483647));
+  $('sMean').textContent=f(o.reduce((a,b)=>a+b)/5);$('sRange').textContent=f(Math.min(...o))+' to '+f(Math.max(...o));
+}
+$('rho').addEventListener('input',e=>{rho=+e.target.value;update()});
+$('rho').addEventListener('change',run);
+$('hrs').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S=v;update();run()}});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cs2=+b.dataset.c;
+  for(const x of $('seg').children)x.setAttribute('aria-pressed',x===b);update();run()});
+$('run').addEventListener('click',run);
+update();run();
+XP.onSize($('curveBox'),drawCurve);XP.onSize($('chainBox'),drawChain);
+}
+</script>
