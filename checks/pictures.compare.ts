@@ -28,7 +28,7 @@ for (const dark of [false, true]) {
         fullPage: true,
         maxDiffPixels: 50,
         mask: [page.locator('img[src$=".gif"]')],
-        timeout: 10_000,
+        timeout: 4_000,
       });
     });
   }
