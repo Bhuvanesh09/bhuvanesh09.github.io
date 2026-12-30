@@ -12,7 +12,7 @@
     </div>
   </header>
   <section class="xp not-prose">
-    {{ with .Resources.Get "piece.html" }}{{ .Content | safeHTML }}{{ end }}
+    {{ with .Resources.Get "piece.html" }}{{ .Content | safeHTML }}{{ else }}{{ errorf "%s has no piece.html" .Path }}{{ end }}
     <p class="xp-next"><a href="{{ .Parent.RelPermalink }}">← All {{ lower .Parent.Title }}</a></p>
   </section>
 </article>

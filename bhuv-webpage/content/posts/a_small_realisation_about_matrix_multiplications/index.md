@@ -17,6 +17,7 @@ Recently, I realized something interesting about matrix multiplication. There's 
 <!-- ![](inner_product_original.gif) -->
 
 {{< image src="inner_product_original.gif" width="60%" height="70%" >}}
+
 When we first learn matrix multiplication, we're taught to think about it as inner products. For matrices $A_{m \times n}$ and $B_{n \times o}$, their product $C = A @ B$ results in a matrix $C_{m \times o}$ where:
 - For each element in $C$, we need to do an inner product of **each** row of A with **each** column of B.
 
@@ -32,6 +33,7 @@ This is the natural way most people think about matrix multiplication - take a r
 ## Matrix Mult. as Outer Product (The Machine Way):
 
 {{< image src="outer_product_original.gif" width="60%" height="70%" >}}
+
 Matrix $A @ B = C$ can also be thought of as the respective **outer** products of the **columns** of A with the **rows** of B.
 There are $n$ columns of A and $n$ rows of B. For C, we need the outer product (aka **cross product**) of each column ($m\times 1$) of A with ~~each~~ **respective** row ($1 \times o$)  of B (Not every row of B!) and simply add them ( Adding $n$ number of $m\times o$ shaped matrices). This means, under the hypothetical assumption that vectorwise operations are instantaneous, we only need to do $O(n)$ pairwise vector operations and not $O(n^2)$! 
 [Note: The outer product of two vectors is a matrix, and the inner product of two vectors is a scalar.]
@@ -121,6 +123,7 @@ We also see that the slope of the outer product is much less steeper than the in
 {{< notice note >}}
 Since the plot's axis is logarithmic, you may get a better idea of comparison by hovering over the datapoints.
 {{< /notice >}}
+
 Peculiarly! We see that when playing around with smaller matrices, in larger block sizes; the inner product approach could be faster than the outer product (Block Size 512, Matrix Size 16x16 in the below graph). This is because the overhead of writing $BLOCK\\_SIZE^2$ matrix to the VRAM is more than the actual computation itself and hence an unfair comparison. Nevertheless, the rate at which the time increases is still lower in the outerproduct method, further reinforcing our belief of its better scalability and efficiency. This is a good example of how the hardware and the way we write our code can affect the performance.
 
 {{<plotly json="inner_outer_graph.json" height="400px" width="50vw">}}

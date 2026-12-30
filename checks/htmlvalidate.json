@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "extends": ["html-validate:standard"],
+  "elements": ["html5", { "style": { "flow": true }, "html": { "requiredContent": [] } }],
+  "rules": {
+    "attribute-boolean-style": "off",
+    "attribute-empty-style": "off",
+    "doctype-style": "off",
+    "no-inline-style": "off",
+    "no-raw-characters": "off",
+    "no-trailing-whitespace": "off",
+    "void-style": "off"
+  }
+}
