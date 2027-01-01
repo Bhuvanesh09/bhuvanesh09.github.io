@@ -1,0 +1,116 @@
+/*
+ * Every colour on the site, and the only file that may name one (the linter checks).
+ * Elsewhere write var(--blue). Python plots read this file through design_config.py.
+ * Each name has its light value under :root and, where it changes, its dark value under .dark.
+ */
+
+:root {
+  /* Surfaces and text */
+  --paper: #faf8f1;
+  --text: #000;
+  --ink: #171717;
+  --soft: #5d5b55;
+  --line: #dcd8cb;
+  --wash: #f1eee3;
+  --raise: #fffdf7;
+  --menu: var(--paper);
+  --shade: rgb(0 0 0 / 3%);
+  --shade-hover: rgb(0 0 0 / 2%);
+  --button: #000;
+  --button-text: #fff;
+  --default-border: #e5e7eb;
+  --featured: #ff3b2d;
+
+  /* Fills and lines in drawings and plots, in the order plots use them. Too light for text on paper. */
+  --blue: #4a90c0;
+  --orange: #ffa54f;
+  --purple: #9370db;
+  --green: #66cdaa;
+  --red: #cd5c5c;
+
+  /* The same colours, dark enough to read as text */
+  --blue-t: #286389;
+  --orange-t: #8f550f;
+  --purple-t: #5a3d8a;
+  --green-t: #1b6b50;
+  --red-t: #a23b3b;
+
+  /* Backgrounds for labels in those text colours */
+  --orange-tint: rgb(255 165 79 / 20%);
+  --purple-tint: rgb(147 112 219 / 25%);
+
+  /* Written content */
+  --prose-body: #404040;
+  --prose-headings: #171717;
+  --prose-links: #171717;
+  --prose-bold: #171717;
+  --prose-counters: #737373;
+  --prose-bullets: #d4d4d4;
+  --prose-hr: #e5e5e5;
+  --prose-quotes: #171717;
+  --prose-code: #171717;
+  --prose-pre-code: #e5e5e5;
+  --prose-pre-bg: #262626;
+  --prose-th-borders: #d4d4d4;
+  --prose-td-borders: #e5e5e5;
+
+  /* Notice boxes */
+  --notice-text: #444;
+  --notice-title-text: #fff;
+  --notice-note: #6be;
+  --notice-note-bg: #e7f2fa;
+  --notice-info: #fb7;
+  --notice-info-bg: #fec;
+  --notice-tip: #5a5;
+  --notice-tip-bg: #efe;
+  --notice-warning: #c33;
+  --notice-warning-bg: #fee;
+}
+
+.dark {
+  --paper: #191919;
+  --text: #fff;
+  --ink: #f4f2ea;
+  --soft: #aaa69b;
+  --line: #3b3934;
+  --wash: #232220;
+  --raise: #2a2926;
+  --menu: #000;
+  --shade: rgb(255 255 255 / 8%);
+  --shade-hover: rgb(255 255 255 / 3%);
+  --button: #fff;
+  --button-text: #000;
+
+  --blue-t: #8fc3e6;
+  --orange-t: #ffc078;
+  --purple-t: #c4a8f0;
+  --green-t: #8fe0c4;
+  --red-t: #f0a0a0;
+
+  --orange-tint: rgb(255 165 79 / 25%);
+  --purple-tint: rgb(147 112 219 / 30%);
+
+  --prose-body: #d4d4d4;
+  --prose-headings: #fff;
+  --prose-links: #fff;
+  --prose-bold: #fff;
+  --prose-counters: #a3a3a3;
+  --prose-bullets: #525252;
+  --prose-hr: #404040;
+  --prose-quotes: #f5f5f5;
+  --prose-code: #fff;
+  --prose-pre-code: #d4d4d4;
+  --prose-pre-bg: rgb(0 0 0 / 50%);
+  --prose-th-borders: #525252;
+  --prose-td-borders: #404040;
+
+  --notice-text: #ddd;
+  --notice-note: #069;
+  --notice-note-bg: #023;
+  --notice-info: #a50;
+  --notice-info-bg: #420;
+  --notice-tip: #363;
+  --notice-tip-bg: #121;
+  --notice-warning: #800;
+  --notice-warning-bg: #400;
+}

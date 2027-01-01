@@ -1,4 +1,19 @@
-{{/* A centred picture: {{< image src="plot.png" alt="What it shows" width="60%" >}} */}}
+{{- /*
+  A centred picture from the post's own folder: {{< image src="plot.png" alt="What it shows" width="60%" >}}
+  Photos and screenshots are resized and sent as WebP, so the original can be any size.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- if not (.Get "alt") }}{{ errorf "%s: image %q needs alt, a sentence that says what it shows" .Position $src }}{{ end -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- $picture := . -}}
+  {{- if reflect.IsImageResourceProcessable . -}}
+    {{- $picture = .Process (printf "%s webp q85" (cond (gt .Width 1600) "resize 1600x" "")) -}}
+  {{- end -}}
 <div class="picture">
-  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}"{{ with .Get "width" }} style="width: {{ . }}"{{ end }}>
+  <img src="{{ $picture.RelPermalink }}" alt="{{ $.Get "alt" }}"
+    {{- if reflect.IsImageResourceProcessable $picture }} width="{{ $picture.Width }}" height="{{ $picture.Height }}"{{ end }}
+    {{- with $.Get "width" }} style="width: {{ . }}"{{ end }}>
 </div>
+{{- else -}}
+  {{- errorf "%s: there is no picture %q in the post's folder" .Position $src -}}
+{{- end -}}

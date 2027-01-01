@@ -17,6 +17,9 @@ for (const address of addresses) {
     for (const chart of await page.locator(".plotly").all())
       await expect(chart.locator(".main-svg").first(), "chart is drawn").toBeVisible();
 
+    for (const video of await page.locator("video").all())
+      await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoWidth), "the browser can read the video").toBeGreaterThan(0);
+
     if (isExplainer(address)) {
       expect(await useEveryControl(page, ".xp"), "controls found").toBeGreaterThan(0);
       expect(brokenText(await readerText(page, ".xp"))).toEqual([]);

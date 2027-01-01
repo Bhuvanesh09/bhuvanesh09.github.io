@@ -7,41 +7,12 @@
   font-display: swap;
 }
 .xp {
-  --paper: #faf8f1;
-  --ink: #171717;
-  --soft: #5d5b55;
-  --line: #dcd8cb;
-  --wash: #f1eee3;
-  --raise: #fffdf7;
-  --blue: #4a90c0;
-  --orange: #ffa54f;
-  --purple: #9370db;
-  --green: #66cdaa;
-  --red: #cd5c5c;
-  --blue-t: #286389;
-  --orange-t: #8f550f;
-  --purple-t: #5a3d8a;
-  --green-t: #1b6b50;
-  --red-t: #a23b3b;
   --math: "Junicode Math", "JunicodeVF", Georgia, serif;
   --code: "FiraCode", monospace;
   color: var(--ink);
   font-family: "Spectral", "Junicode Math", serif;
   font-size: 1.125rem;
   line-height: 1.6;
-}
-.dark .xp {
-  --paper: #191919;
-  --ink: #f4f2ea;
-  --soft: #aaa69b;
-  --line: #3b3934;
-  --wash: #232220;
-  --raise: #2a2926;
-  --blue-t: #8fc3e6;
-  --orange-t: #ffc078;
-  --purple-t: #c4a8f0;
-  --green-t: #8fe0c4;
-  --red-t: #f0a0a0;
 }
 .xp *,
 .xp *::before,
@@ -399,20 +370,12 @@
   font-variant-numeric: lining-nums;
 }
 .reading-pill-interactive {
-  background: rgba(147, 112, 219, 0.25);
-  color: #5a3d8a;
+  background: var(--purple-tint);
+  color: var(--purple-t);
 }
 .reading-pill-still {
-  background: rgba(255, 165, 79, 0.2);
-  color: #8f550f;
-}
-.dark .reading-pill-interactive {
-  background: rgba(147, 112, 219, 0.3);
-  color: #c4a8f0;
-}
-.dark .reading-pill-still {
-  background: rgba(255, 165, 79, 0.25);
-  color: #ffc078;
+  background: var(--orange-tint);
+  color: var(--orange-t);
 }
 .xp-list {
   display: grid;

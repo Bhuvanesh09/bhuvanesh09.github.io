@@ -25,7 +25,7 @@
       const setDark = (dark) => {
         root.classList.toggle("dark", dark);
         root.dataset.theme = dark ? "dark" : "light";
-        document.querySelector('meta[name="theme-color"]').content = dark ? "#000" : getComputedStyle(root).getPropertyValue("--bg").trim();
+        document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--menu").trim();
         themeToggle.setAttribute("aria-pressed", String(dark));
         localStorage.setItem("dark", String(dark));
       };

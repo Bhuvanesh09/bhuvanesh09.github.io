@@ -1,0 +1,16 @@
+{{- /*
+  An animation or screen recording that plays silently in a loop, from the post's own folder:
+  {{< video src="demo.mp4" alt="What it shows" width="60%" >}}
+  Use this and not a GIF. To convert one:
+  ffmpeg -i in.gif -an -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_color_matrix=bt709,format=yuv420p" -crf 20 -preset veryslow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart out.mp4
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- if not (.Get "alt") }}{{ errorf "%s: video %q needs alt, a sentence that says what it shows" .Position $src }}{{ end -}}
+{{- with .Page.Resources.Get $src -}}
+<div class="picture">
+  <video src="{{ .RelPermalink }}" aria-label="{{ $.Get "alt" }}"
+    {{- with $.Get "width" }} style="width: {{ . }}"{{ end }} autoplay loop muted playsinline controls></video>
+</div>
+{{- else -}}
+  {{- errorf "%s: there is no video %q in the post's folder" .Position $src -}}
+{{- end -}}

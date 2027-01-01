@@ -32,8 +32,9 @@ for (const dark of [false, true]) {
       await expect(page).toHaveScreenshot(`${address.replaceAll("/", "-")}${dark ? "dark" : "light"}.png`, {
         fullPage: true,
         maxDiffPixels: 50,
-        mask: [page.locator('img[src$=".gif"]')],
-        timeout: 4_000,
+        mask: [page.locator('img[src$=".gif"], video')],
+        // The first picture has to wait until a slow page stands still. A comparison that differs would wait the whole time.
+        timeout: process.env.SITE ? 15_000 : 4_000,
       });
     });
   }

@@ -1,4 +1,18 @@
 {
   "extends": "stylelint-config-recommended",
-  "rules": { "no-descending-specificity": null }
+  "rules": {
+    "no-descending-specificity": null,
+    "color-no-hex": [true, { "message": "Colours live in assets/css/colours.css. Use one of its names here, like var(--blue)" }],
+    "color-named": ["never", { "message": "Colours live in assets/css/colours.css. Use one of its names here, like var(--blue)" }],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch"],
+      { "message": "Colours live in assets/css/colours.css. Use one of its names here, like var(--blue)" }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/colours.css"],
+      "rules": { "color-no-hex": null, "function-disallowed-list": null }
+    }
+  ]
 }

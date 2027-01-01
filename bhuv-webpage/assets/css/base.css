@@ -32,7 +32,7 @@
 ::before,
 ::after {
   box-sizing: border-box;
-  border: 0 solid #e5e7eb;
+  border: 0 solid var(--default-border);
 }
 
 html {

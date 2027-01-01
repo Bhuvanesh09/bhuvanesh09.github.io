@@ -1,0 +1,4 @@
+{{- /* The light page colour, read from the stylesheet that owns it. */ -}}
+{{- $found := findRESubmatch `--paper: (#[0-9a-f]{6});` (resources.Get "css/colours.css").Content 1 -}}
+{{- if not $found }}{{ errorf "assets/css/colours.css has no --paper colour written as #rrggbb" }}{{ end -}}
+{{- with $found }}{{ index . 0 1 }}{{ end -}}

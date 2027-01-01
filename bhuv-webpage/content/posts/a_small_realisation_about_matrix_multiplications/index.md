@@ -3,7 +3,6 @@ title = "A small realisation about matrix multiplications"
 date = "2025-01-06"
 category = "treatise"
 math = true
-plotly = true
 type = "posts"
 tags = [
   "CS", "CUDA", "GPU", 
@@ -13,10 +12,8 @@ tags = [
 Recently, I realized something interesting about matrix multiplication. There's a less intuitive but more efficient way to think about it. Here's a technical breakdown of both perspectives and why the order of operations matters for cache efficiency - an insight that clicked while reading about how FlashAttention optimizes the attention mechanism by changing the order of operations.
 
 ## Matrix Mult. as Inner Product (The Human Way):
-<!-- ![Inner Product Animation](inner_product_matrix_mult.gif) -->
-<!-- ![](inner_product_original.gif) -->
 
-{{< image src="inner_product_original.gif" width="60%" height="70%" >}}
+{{< video src="inner_product.mp4" alt="Animation: a row of A and a column of B move together, and fill the result one cell at a time" width="60%" >}}
 
 When we first learn matrix multiplication, we're taught to think about it as inner products. For matrices $A_{m \times n}$ and $B_{n \times o}$, their product $C = A @ B$ results in a matrix $C_{m \times o}$ where:
 - For each element in $C$, we need to do an inner product of **each** row of A with **each** column of B.
@@ -28,11 +25,9 @@ In terms of operations:
 
 This is the natural way most people think about matrix multiplication - take a row from A, a column from B, multiply corresponding elements, and sum them up.
 
-<!-- ![Matrix Mult as inner product](/images/inner_product_matrix_mult.gif) -->
-
 ## Matrix Mult. as Outer Product (The Machine Way):
 
-{{< image src="outer_product_original.gif" width="60%" height="70%" >}}
+{{< video src="outer_product.mp4" alt="Animation: a column of A and a row of B are multiplied, and each pair adds a layer to the whole result" width="60%" >}}
 
 Matrix $A @ B = C$ can also be thought of as the respective **outer** products of the **columns** of A with the **rows** of B.
 There are $n$ columns of A and $n$ rows of B. For C, we need the outer product (aka **cross product**) of each column ($m\times 1$) of A with ~~each~~ **respective** row ($1 \times o$)  of B (Not every row of B!) and simply add them ( Adding $n$ number of $m\times o$ shaped matrices). This means, under the hypothetical assumption that vectorwise operations are instantaneous, we only need to do $O(n)$ pairwise vector operations and not $O(n^2)$! 

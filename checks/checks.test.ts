@@ -5,7 +5,7 @@ import { isProblem } from "./build.ts";
 import { checkFrontMatter } from "./content.ts";
 import { brokenText } from "./exercise.ts";
 import { siteUrl } from "./report.ts";
-import { checkAddresses, checkClasses, checkPages, readPage } from "./site.ts";
+import { checkAddresses, checkClasses, checkPages, checkSizes, checkVariables, readPage } from "./site.ts";
 
 const good = 'title = "T"\ndate = "2026-01-01"\ncategory = "musing"\ntags = []';
 const post = (fields: string) => checkFrontMatter("posts/a.md", `+++\n${fields}\n+++\ntext`);
@@ -36,6 +36,22 @@ test("classes", () => {
   const page = readPage(siteUrl, '<style>.b{}</style><p class="a b language-js"></p><p class="mt-13"></p>');
   assert.deepEqual(checkClasses([page], ".a:hover{}.mt-13{}"), []);
   assert.match(checkClasses([page], ".a{}").join(), /"mt-13"/);
+});
+
+test("colour names", () => {
+  const page = readPage(siteUrl, "<style>p{--own:1;color:var(--own)}</style>");
+  assert.deepEqual(checkVariables([page], ":root{--blue:#4a90c0}a{color:var(--blue)}"), []);
+  assert.match(checkVariables([page], ":root{--blue:#4a90c0}a{color:var(--bleu)}").join(), /--bleu/);
+});
+
+test("file sizes", () => {
+  const page = readPage(siteUrl, '<img src="a.gif"><a href="big.zip">x</a>');
+  assert.deepEqual(
+    checkSizes([page], () => 1_000_000),
+    [],
+  );
+  assert.match(checkSizes([page], () => 9_000_000).join(), /a\.gif is 9\.0 MB/);
+  assert.doesNotMatch(checkSizes([page], () => 9_000_000).join(), /big\.zip/);
 });
 
 test("addresses", () => {

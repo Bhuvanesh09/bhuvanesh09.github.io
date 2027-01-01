@@ -4,9 +4,9 @@
   <title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
   <meta name="description" content="{{ or .Description (.Summary | plainify) "A personal blog" }}">
   <meta name="author" content="{{ or .Params.author site.Params.name }}">
-  <meta name="theme-color" content="#faf8f1">
+  <meta name="theme-color" content="{{ partialCached "paper-colour.html" . }}">
 
-  {{ $sheets := slice "css/base.css" "css/prose.css" "css/site.css" "css/notice.css" }}
+  {{ $sheets := slice "css/colours.css" "css/base.css" "css/prose.css" "css/site.css" "css/notice.css" }}
   {{ if eq .Section "explainers" }}
   {{ $sheets = $sheets | append "css/explainers.css" }}
   {{ if .IsPage }}{{ $sheets = $sheets | append (printf "explainers/%s/piece.css" .File.ContentBaseName) }}{{ end }}
@@ -17,7 +17,7 @@
   {{ end }}{{ end }}
   {{ end }}
 
-  {{ if .Params.plotly }}
+  {{ if .HasShortcode "plotly" }}
   <script
     src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@1.58.5/plotly.min.js"
     integrity="sha384-W7FXNbEY44RgDK8MunBe4gETSKi3Qo2bJAXX3PH8v5l3hdabFb9dbCIn3X69OFjX"

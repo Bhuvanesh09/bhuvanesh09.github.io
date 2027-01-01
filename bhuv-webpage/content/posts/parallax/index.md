@@ -31,7 +31,7 @@ Suppose you're writing a spec for rate limiting. As you type "per-user limits", 
 - Spotting similar logic in `payments/stripe_handler.py:142`
 - Identifying the gap: "Should retry attempts be per-user or per-transaction?"
 
-{{< image src="illustrated_example.png" width="100%"  >}}
+{{< image src="illustrated_example.png" alt="A draft spec for limiting failed payments, with handwritten notes that ask about unclear terms and point to a related file and a chat message" width="100%" >}}
 
 All appears as inline ghost text, and info cards. Tab to accept. Keep typing to dismiss. The AI never blocks you.
 
@@ -69,7 +69,7 @@ Version 3 is now possible. -->
 
 We built a prototype at the MBZUAI K2-Think hackathon. Terminal UI, real-time suggestions, works with local codebases. It's rough, but it works.
 
-{{< image src="parallax_gif_1_small.gif" width="100%" >}}
+{{< video src="parallax_demo.mp4" alt="Screen recording: notes being typed in the Parallax editor while related web pages, files and emails appear in a side panel" width="100%" >}}
 
 The point wasn't to ship a product. It was to prove the interaction model is viable. It is.
 
