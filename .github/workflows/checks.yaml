@@ -41,9 +41,12 @@ jobs:
           sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - run: npm ci
       # Each step runs even if an earlier one failed, so one run shows every problem.
-      - name: Types of the checks
+      - name: Types
         run: npm run types
-      - name: The checks catch what they should
+      - name: Lint and formatting
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Formulas and checks against known answers
         if: ${{ !cancelled() }}
         run: npm run unit
       - name: Front matter

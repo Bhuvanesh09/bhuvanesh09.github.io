@@ -6,22 +6,29 @@
     "node": ">=24"
   },
   "scripts": {
-    "types": "tsc",
-    "unit": "node --test",
+    "types": "tsc && tsc -p ../bhuv-webpage/assets",
+    "unit": "node --test \"*.test.ts\" \"explainers/*.test.ts\"",
     "content": "node content.ts",
     "build": "node build.ts",
     "site": "node site.ts",
     "html": "html-validate --config htmlvalidate.json \"../bhuv-webpage/public/**/*.html\"",
     "browser": "playwright test",
     "pictures": "playwright test --config pictures.config.ts",
-    "check": "npm run types && npm run unit && npm run content && npm run build && npm run site && npm run html && npm run browser"
+    "check": "npm run types && npm run lint && npm run unit && npm run content && npm run build && npm run site && npm run html && npm run browser",
+    "lint": "cd .. && oxlint --config checks/oxlint.json --ignore-pattern bhuv-webpage/assets/explainers.js checks bhuv-webpage/assets && cd checks && stylelint \"../bhuv-webpage/assets/**/*.css\" && prettier --check . \"../bhuv-webpage/assets/**/*.{ts,css,json}\"",
+    "format": "prettier --write . \"../bhuv-webpage/assets/**/*.{ts,css,json}\""
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "html-validate": "11.30.0",
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
     "parse5": "8.1.1",
+    "prettier": "3.10.3",
     "smol-toml": "1.9.1",
+    "stylelint": "18.3.0",
+    "stylelint-config-recommended": "19.1.0",
     "typescript": "7.1.2",
     "zod": "4.6.7"
   }

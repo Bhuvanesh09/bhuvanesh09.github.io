@@ -19,7 +19,8 @@ test("front matter", () => {
 });
 
 const tag = '<script src="https://www.googletagmanager.com/gtag/js?id=G"></script>';
-const check = (body: string, head = tag) => checkPages([readPage(siteUrl, `<head>${head}</head><body>${body}</body>`)], (path) => path === "/a.png");
+const check = (body: string, head = tag) =>
+  checkPages([readPage(siteUrl, `<head>${head}</head><body>${body}</body>`)], (path) => path === "/a.png");
 
 test("finished pages", () => {
   assert.deepEqual(check('<h1 id="x">T</h1><a href="#x">x</a><img src="a.png"><code>$$ not maths $$</code>'), []);

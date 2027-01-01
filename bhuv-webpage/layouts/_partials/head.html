@@ -7,11 +7,14 @@
   <meta name="theme-color" content="#faf8f1">
 
   {{ $sheets := slice "css/base.css" "css/prose.css" "css/site.css" "css/notice.css" }}
-  {{ if eq .Section "explainers" }}{{ $sheets = $sheets | append "css/explainers.css" }}{{ end }}
-  {{ range $sheets }}
-  {{ with resources.Get . | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ if eq .Section "explainers" }}
+  {{ $sheets = $sheets | append "css/explainers.css" }}
+  {{ if .IsPage }}{{ $sheets = $sheets | append (printf "explainers/%s/piece.css" .File.ContentBaseName) }}{{ end }}
   {{ end }}
+  {{ range $sheets }}
+  {{ with resources.Get . }}{{ with . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}{{ end }}
   {{ end }}
 
   {{ if .Params.plotly }}

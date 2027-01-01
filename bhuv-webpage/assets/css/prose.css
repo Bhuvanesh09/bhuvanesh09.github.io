@@ -104,17 +104,23 @@
   color: var(--prose-quotes);
   border-left-width: 0.25rem;
   border-left-color: var(--prose-quote-borders);
-  quotes: "\201C""\201D""\2018""\2019";
+  quotes: "\201C" "\201D" "\2018" "\2019";
   margin-top: 1.6em;
   margin-bottom: 1.6em;
   padding-left: 1em;
 }
 
-.prose :where(blockquote p:first-of-type):not(:where(.not-prose, .not-prose *))::before {
+.prose
+  :where(blockquote p:first-of-type):not(
+    :where(.not-prose, .not-prose *)
+  )::before {
   content: open-quote;
 }
 
-.prose :where(blockquote p:last-of-type):not(:where(.not-prose, .not-prose *))::after {
+.prose
+  :where(blockquote p:last-of-type):not(
+    :where(.not-prose, .not-prose *)
+  )::after {
   content: close-quote;
 }
 
@@ -291,10 +297,6 @@
   border-bottom-width: 0;
 }
 
-.prose :where(tbody td):not(:where(.not-prose, .not-prose *)) {
-  vertical-align: baseline;
-}
-
 .prose :where(li):not(:where(.not-prose, .not-prose *)) {
   margin-top: 0.5em;
   margin-bottom: 0.5em;
@@ -313,23 +315,36 @@
   margin-bottom: 0.75em;
 }
 
-.prose :where(.prose > ul > li > *:first-child):not(:where(.not-prose, .not-prose *)) {
+.prose
+  :where(.prose > ul > li > *:first-child):not(
+    :where(.not-prose, .not-prose *)
+  ) {
   margin-top: 1.25em;
 }
 
-.prose :where(.prose > ul > li > *:last-child):not(:where(.not-prose, .not-prose *)) {
+.prose
+  :where(.prose > ul > li > *:last-child):not(
+    :where(.not-prose, .not-prose *)
+  ) {
   margin-bottom: 1.25em;
 }
 
-.prose :where(.prose > ol > li > *:first-child):not(:where(.not-prose, .not-prose *)) {
+.prose
+  :where(.prose > ol > li > *:first-child):not(
+    :where(.not-prose, .not-prose *)
+  ) {
   margin-top: 1.25em;
 }
 
-.prose :where(.prose > ol > li > *:last-child):not(:where(.not-prose, .not-prose *)) {
+.prose
+  :where(.prose > ol > li > *:last-child):not(
+    :where(.not-prose, .not-prose *)
+  ) {
   margin-bottom: 1.25em;
 }
 
-.prose :where(ul ul, ul ol, ol ul, ol ol):not(:where(.not-prose, .not-prose *)) {
+.prose
+  :where(ul ul, ul ol, ol ul, ol ol):not(:where(.not-prose, .not-prose *)) {
   margin-top: 0.75em;
   margin-bottom: 0.75em;
 }
@@ -359,6 +374,7 @@
 }
 
 .prose :where(tbody td):not(:where(.not-prose, .not-prose *)) {
+  vertical-align: baseline;
   padding-top: 0.5714286em;
   padding-right: 0.5714286em;
   padding-bottom: 0.5714286em;
