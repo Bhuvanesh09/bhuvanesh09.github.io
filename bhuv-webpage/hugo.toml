@@ -3,23 +3,23 @@ googleAnalytics = 'G-TJGSXWPJT4'
 locale = 'en-us'
 title = "bhuv's notebook"
 capitalizeListTitles = false                       # show tags as typed: #python, not #Python
-theme = ["hugo-notice", "paper"]
-name = "Bhuvanesh"
 
 [params]
-
-monoDarkIcon = true                                # show monochrome dark mode icon
-color = "linen"
-google_fonts = "family=Inter:opsz,wght@14..32,500"
-
-twitter = "_bhuvanesh_"
-linkedin = "bhuvanesh-sridharan-40887b19b/"
-github = "bhuvanesh09"
-
 name = "Bhuvanesh Sridharan"
-bio = "AI Forward Deployed Engineer at Databricks"
+mainSections = ["posts"]                           # what the home page lists
 
-mainSections = ["home", "posts"]
+# Links in the header. Each needs an icon at static/<name>.svg
+[[params.social]]
+name = "twitter"
+url = "https://twitter.com/_bhuvanesh_"
+
+[[params.social]]
+name = "github"
+url = "https://github.com/bhuvanesh09"
+
+[[params.social]]
+name = "linkedin"
+url = "https://linkedin.com/in/bhuvanesh-sridharan-40887b19b/"
 
 
 [menu]

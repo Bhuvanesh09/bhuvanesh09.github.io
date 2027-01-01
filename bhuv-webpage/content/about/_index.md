@@ -2,8 +2,6 @@
 description = "About Bhuvanesh Sridharan"
 date = "2025-02-28"
 title = "About"
-type = "about"
-layout = "aboutlayout"
 aliases = ["about-us", "contact"]
 author = "Bhuvanesh Sridharan"
 +++

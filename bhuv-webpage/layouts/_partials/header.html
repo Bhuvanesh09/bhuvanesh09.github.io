@@ -1,0 +1,42 @@
+<header class="site-header">
+  <div class="site-brand">
+    <a class="site-title" href="{{ "" | absURL }}">{{ site.Title }}</a>
+    <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"></button>
+  </div>
+
+  <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"></button>
+
+  <div class="site-menu" id="site-menu">
+    <nav class="site-pages" aria-label="Pages">
+      {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+    </nav>
+    <nav class="site-social" aria-label="Profiles">
+      {{ range site.Params.social }}
+      <a style="background-image: url({{ printf "/%s.svg" .name | relURL }})" href="{{ .url }}" target="_blank" rel="me noopener">{{ .name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+  <script>
+    {
+      const root = document.documentElement;
+      const themeToggle = document.querySelector(".theme-toggle");
+      const menuToggle = document.querySelector(".menu-toggle");
+
+      const setDark = (dark) => {
+        root.classList.toggle("dark", dark);
+        root.dataset.theme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#000" : getComputedStyle(root).getPropertyValue("--bg").trim();
+        themeToggle.setAttribute("aria-pressed", String(dark));
+        localStorage.setItem("dark", String(dark));
+      };
+
+      // Light unless the reader chose dark here before, whatever their system prefers.
+      setDark(localStorage.getItem("dark") === "true");
+      themeToggle.addEventListener("click", () => setDark(!root.classList.contains("dark")));
+      menuToggle.addEventListener("click", () => menuToggle.setAttribute("aria-expanded", String(root.classList.toggle("open"))));
+
+      // Colours change without fading while the page first draws.
+      setTimeout(() => root.classList.remove("not-ready"), 10);
+    }
+  </script>
+</header>

@@ -43,8 +43,6 @@ const section = z.strictObject({
   date: date.optional(),
   author: z.string().optional(),
   tags: tags.optional(),
-  type: z.literal("about").optional(),
-  layout: z.literal("aboutlayout").optional(),
   aliases: z.array(z.string()).optional(),
 });
 

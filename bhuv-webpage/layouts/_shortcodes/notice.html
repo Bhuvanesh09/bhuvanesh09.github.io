@@ -1,0 +1,10 @@
+{{/* A titled box: {{< notice tip >}} ... {{< /notice >}}. Kinds: note, info, tip, warning. */}}
+{{- $kind := .Get 0 | default "note" -}}
+{{- if not (in (slice "note" "info" "tip" "warning") $kind) }}{{ errorf "%s: notice %q isn't note, info, tip or warning" .Position $kind }}{{ end -}}
+<div class="notice notice-{{ $kind }}">
+  <p class="notice-title">
+    {{ with resources.Get (printf "icons/%s.svg" $kind) }}{{ .Content | safeHTML }}{{ end }}
+    {{ title $kind }}
+  </p>
+  {{ .Inner | $.Page.RenderString (dict "display" "block") }}
+</div>

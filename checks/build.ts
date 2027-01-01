@@ -3,9 +3,7 @@ import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { hugoDir, publicDir, report, siteUrl } from "./report.ts";
 
-// A template in a theme that this site doesn't use isn't a mistake here.
-export const isProblem = (line: string): boolean =>
-  /^(WARN|ERROR)/.test(line) && !/is unused, source ".*\/themes\//.test(line);
+export const isProblem = (line: string): boolean => /^(WARN|ERROR)/.test(line);
 
 if (import.meta.main) {
   rmSync(publicDir, { recursive: true, force: true });

@@ -1,0 +1,4 @@
+{{/* A centred picture: {{< image src="plot.png" alt="What it shows" width="60%" >}} */}}
+<div class="picture">
+  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}"{{ with .Get "width" }} style="width: {{ . }}"{{ end }}>
+</div>

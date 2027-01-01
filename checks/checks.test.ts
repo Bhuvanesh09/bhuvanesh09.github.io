@@ -5,7 +5,7 @@ import { isProblem } from "./build.ts";
 import { checkFrontMatter } from "./content.ts";
 import { brokenText } from "./exercise.ts";
 import { siteUrl } from "./report.ts";
-import { checkAddresses, checkPages, readPage } from "./site.ts";
+import { checkAddresses, checkClasses, checkPages, readPage } from "./site.ts";
 
 const good = 'title = "T"\ndate = "2026-01-01"\ncategory = "musing"\ntags = []';
 const post = (fields: string) => checkFrontMatter("posts/a.md", `+++\n${fields}\n+++\ntext`);
@@ -31,6 +31,12 @@ test("finished pages", () => {
   assert.match(check("$$x^2$$").join(), /KaTeX/);
 });
 
+test("classes", () => {
+  const page = readPage(siteUrl, '<style>.b{}</style><p class="a b language-js"></p><p class="mt-13"></p>');
+  assert.deepEqual(checkClasses([page], ".a:hover{}.mt-13{}"), []);
+  assert.match(checkClasses([page], ".a{}").join(), /"mt-13"/);
+});
+
 test("addresses", () => {
   assert.deepEqual(checkAddresses(["/a/", "/tags/x/"], ["/a/"]), []);
   assert.match(checkAddresses([], ["/a/"]).join(), /no longer published/);
@@ -39,7 +45,6 @@ test("addresses", () => {
 
 test("build warnings", () => {
   assert.ok(isProblem('WARN  Template /x.html is unused, source "/site/layouts/x.html"'));
-  assert.ok(!isProblem('WARN  Template /x.html is unused, source "/site/themes/paper/layouts/x.html"'));
   assert.ok(!isProblem("Total in 100 ms"));
 });
 

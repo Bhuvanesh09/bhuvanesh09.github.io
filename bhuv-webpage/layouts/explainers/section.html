@@ -1,19 +1,16 @@
 {{ define "main" }}
-{{ $css := resources.Get "explainers.css" | minify }}
-<link rel="stylesheet" href="{{ $css.Permalink }}" />
 <article>
-  <h1 class="!my-0 pb-2.5">{{ .Title }}</h1>
+  <header class="page-header page-header-tight">
+    <h1>{{ .Title }}</h1>
+  </header>
   <section class="xp not-prose">
-    <div class="intro">{{ .Content }}</div>
+    {{ .Content }}
     <div class="xp-list">
       {{ range .RegularPages.ByDate.Reverse }}
       <div class="xp-item">
         <div class="thumb" aria-hidden="true">{{ with .Resources.Get "thumb.svg" }}{{ .Content | safeHTML }}{{ else }}{{ errorf "%s has no thumb.svg" .Path }}{{ end }}</div>
         <h2>{{ .Title }}</h2>
-        <div class="meta">
-          <time class="opacity-60">{{ .Date | time.Format ":date_medium" }}</time>
-          <span class="reading-pill xp-kind{{ if ne .Params.format "Interactive" }} still{{ end }}">{{ .Params.format }}</span>
-        </div>
+        {{ partial "explainer-meta.html" . }}
         <p>{{ .Description }}</p>
         <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}"></a>
       </div>
