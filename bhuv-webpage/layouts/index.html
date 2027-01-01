@@ -5,29 +5,14 @@
 {{ end }}
 
 <!-- $pages -->
-{{ $pages := union .RegularPages .Sections }}<!---->
-{{ range site.Pages }}
-{{ warnf "All site pages - Title: %s, Type: %s," .Title .Type}}
-{{ end }}
-{{ if .IsHome }}<!---->
-{{ $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}<!---->
-{{ end }}
-<!-- Get and debug main section pages -->
 {{ $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{ warnf "MainSections config: %v" site.Params.mainSections }}
-{{ range $pages }}
-{{ warnf "Main section pages - Title: %s, Type: %s, Path: %s" .Title .Type .File.Path }}
-{{ end }}
 
 <article>
   <section>{{ .Content }}</section>
 </article>
 
-<h1 class="mt-16 text-[2.6rem] font-medium font-serif tracking-wider uppercase underline">Recent Posts:</h2>
+<h1 class="mt-16 text-[2.6rem] font-medium font-serif tracking-wider uppercase underline">Recent Posts:</h1>
   {{ $pages = $pages.ByDate.Reverse }}
-  {{ range $pages }}
-  {{ warnf "The titles of pages at index: %s" .Title }}
-  {{ end }}
   <!-- Posts -->
   {{ $paginator := .Paginate $pages }} {{ range $index, $page := $paginator.Pages}}<!---->
   <section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0">

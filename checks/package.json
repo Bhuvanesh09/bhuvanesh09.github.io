@@ -1,0 +1,27 @@
+{
+  "name": "site-checks",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "types": "tsc",
+    "unit": "node --test",
+    "content": "node content.ts",
+    "build": "node build.ts",
+    "site": "node site.ts",
+    "html": "html-validate --config htmlvalidate.json \"../bhuv-webpage/public/**/*.html\"",
+    "browser": "playwright test",
+    "check": "npm run types && npm run unit && npm run content && npm run build && npm run site && npm run html && npm run browser"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "html-validate": "11.30.0",
+    "parse5": "8.1.1",
+    "smol-toml": "1.9.1",
+    "typescript": "7.1.2",
+    "zod": "4.6.7"
+  }
+}

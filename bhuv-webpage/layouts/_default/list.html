@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{ warnf "As list: %s " .Title}}
 <!-- Tag Title -->
 {{ if and .Title (eq .Type "tags") }}
 <h1 class="mb-12">#{{.Title }}</h1>
@@ -11,9 +10,6 @@
 <!-- $pages -->
 {{ $pages := union .RegularPages .Sections }}<!---->
 {{ $pages = $pages.ByDate.Reverse }}
-{{/* {{range $pages}}
-{{ warnf "The titles of pages : %s" .Title }}
-{{end}} */}}
 {{ if .IsHome }}<!---->
 {{ $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}<!---->
 {{ end }}

@@ -1,0 +1,68 @@
+# Runs on every pull request. "Site checks" is the name to require before merging.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    name: Site checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Keep the version equal to the one in hugo.yaml
+      HUGO_VERSION: 0.173.2
+      HUGO_SHA256: 4d0bbdb7f0ba1a5909964089bd7b610e351005e9a153034be3be644cba34c9c6
+    defaults:
+      run:
+        working-directory: checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: checks/package-lock.json
+      - name: Install Hugo
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.deb" | sha256sum --check
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+      - run: npm ci
+      # Each step runs even if an earlier one failed, so one run shows every problem.
+      - name: Types of the checks
+        run: npm run types
+      - name: The checks catch what they should
+        if: ${{ !cancelled() }}
+        run: npm run unit
+      - name: Front matter
+        if: ${{ !cancelled() }}
+        run: npm run content
+      - name: Build without warnings
+        id: build
+        if: ${{ !cancelled() }}
+        run: npm run build
+      - name: Links, analytics, formulas and addresses
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run site
+      - name: HTML
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run html
+      - name: Install the test browser
+        id: browser
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx playwright install --with-deps chromium
+      - name: Open every page and use every explainer
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: npm run browser

@@ -1,0 +1,49 @@
+// Each rule must catch the mistake it exists for, and accept a correct page.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { isProblem } from "./build.ts";
+import { checkFrontMatter } from "./content.ts";
+import { brokenText } from "./exercise.ts";
+import { siteUrl } from "./report.ts";
+import { checkAddresses, checkPages, readPage } from "./site.ts";
+
+const good = 'title = "T"\ndate = "2026-01-01"\ncategory = "musing"\ntags = []';
+const post = (fields: string) => checkFrontMatter("posts/a.md", `+++\n${fields}\n+++\ntext`);
+
+test("front matter", () => {
+  assert.deepEqual(post(good), []);
+  assert.match(post(good.replace("musing", "musnig")).join(), /category/);
+  assert.match(post(good.replace("category", "kind")).join(), /kind/);
+  assert.match(post(good.replace(/date.*\n/, "")).join(), /date/);
+  assert.match(checkFrontMatter("talks/a.md", "+++\n+++").join(), /field list|front matter/);
+});
+
+const tag = '<script src="https://www.googletagmanager.com/gtag/js?id=G"></script>';
+const check = (body: string, head = tag) => checkPages([readPage(siteUrl, `<head>${head}</head><body>${body}</body>`)], (path) => path === "/a.png");
+
+test("finished pages", () => {
+  assert.deepEqual(check('<h1 id="x">T</h1><a href="#x">x</a><img src="a.png"><code>$$ not maths $$</code>'), []);
+  assert.match(check("", tag + tag).join(), /2 analytics tags/);
+  assert.match(check("", "").join(), /0 analytics tags/);
+  assert.match(check('<a href="/gone/">x</a>').join(), /doesn't exist/);
+  assert.match(check('<img src="b.png">').join(), /doesn't exist/);
+  assert.match(check('<a href="#gone">x</a>').join(), /has no "gone"/);
+  assert.match(check("$$x^2$$").join(), /KaTeX/);
+});
+
+test("addresses", () => {
+  assert.deepEqual(checkAddresses(["/a/", "/tags/x/"], ["/a/"]), []);
+  assert.match(checkAddresses([], ["/a/"]).join(), /no longer published/);
+  assert.match(checkAddresses(["/b/"], []).join(), /is new/);
+});
+
+test("build warnings", () => {
+  assert.ok(isProblem('WARN  Template /x.html is unused, source "/site/layouts/x.html"'));
+  assert.ok(!isProblem('WARN  Template /x.html is unused, source "/site/themes/paper/layouts/x.html"'));
+  assert.ok(!isProblem("Total in 100 ms"));
+});
+
+test("broken numbers in text", () => {
+  assert.deepEqual(brokenText("wait NaN h"), ["NaN"]);
+  assert.deepEqual(brokenText("8.0 h, undefinedness"), []);
+});
