@@ -1,4 +1,3 @@
-import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   averageWait,
@@ -8,9 +7,7 @@ import {
   tasksInSystem,
   tasksWaiting,
 } from "../../bhuv-webpage/assets/explainers/queue-formula/model.ts";
-
-const near = (actual: number, expected: number, margin = 1e-9) =>
-  assert.ok(Math.abs(actual - expected) <= margin, `${actual} is not within ${margin} of ${expected}`);
+import { near } from "./near.ts";
 
 test("waits quoted in the text: 4, 9 and 49 task lengths at 80%, 90% and 98%", () => {
   near(averageWait(0.8), 4);

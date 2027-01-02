@@ -1,0 +1,154 @@
+.xp .steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  max-width: 26rem;
+}
+.xp .steps button {
+  width: 100%;
+  padding: 0;
+  border-color: transparent;
+}
+.xp .steps button[aria-current] {
+  border-color: var(--ink);
+}
+.xp .steps button.done {
+  color: var(--green-t);
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+.xp #stepName {
+  font-size: 1.5rem;
+  margin: 0.9rem 0 0.3rem;
+}
+.xp #stepText {
+  min-height: 3.2em;
+}
+.xp .board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 26rem;
+}
+.xp .sq {
+  position: relative;
+}
+.xp button.cell {
+  display: block;
+  width: 100%;
+  padding: 13%;
+  border: 1.5px solid var(--soft);
+  border-radius: 0.4rem;
+  background: var(--raise);
+}
+.xp button.cell.given {
+  background: var(--line);
+  border-color: var(--line);
+  cursor: default;
+}
+.xp button.cell.look {
+  outline: 3px dashed var(--purple);
+  outline-offset: -5px;
+}
+.xp button.cell.look:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+.xp button.cell.good {
+  border-color: var(--green-t);
+}
+.xp button.cell.bad {
+  border: 2.5px solid var(--red-t);
+}
+.xp .cell svg {
+  width: 100%;
+  height: auto;
+}
+.xp .tick {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.xp .link {
+  position: absolute;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--wash);
+  pointer-events: none;
+}
+.xp .link svg {
+  width: 22px;
+  height: 22px;
+}
+.xp .link.h {
+  right: -13px;
+  top: calc(50% - 11px);
+}
+.xp .link.v {
+  bottom: -13px;
+  left: calc(50% - 11px);
+}
+.xp .msg {
+  min-height: 3.3em;
+  margin-top: 0.8rem;
+  line-height: 1.45;
+  max-width: 62ch;
+}
+.xp .msg b {
+  display: block;
+}
+.xp .msg .ok {
+  color: var(--green-t);
+}
+.xp .msg .no {
+  color: var(--red-t);
+}
+.xp .rules {
+  margin: 1rem 0 0;
+}
+.xp .key svg {
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: -0.35em;
+  margin-right: 0.3em;
+}
+.xp ol.seven {
+  list-style: none;
+  padding: 0;
+  max-width: none;
+}
+.xp .seven li {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 0.4rem 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+.xp .seven p {
+  margin: 0;
+}
+.xp .seven svg {
+  width: 13.5rem;
+  height: 2.25rem;
+  justify-self: start;
+}
+@media (max-width: 560px) {
+  .xp .seven li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xp .play {
+    margin-inline: -1.25rem;
+  }
+  .xp .steps {
+    gap: 0;
+  }
+}

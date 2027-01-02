@@ -1,0 +1,47 @@
+<p class="lede">Six cells can be filled with suns and moons in 64 ways, but only 14 of them make a legal row. So a few clues often force the rest, and these are seven forcing moves to look for.</p>
+
+<div class="stage play">
+  <div class="steps" id="steps" role="group" aria-label="Choose a pattern"></div>
+  <h2 id="stepName"></h2>
+  <p id="stepText"></p>
+  <div class="board" id="rowBoard" role="group" aria-label="Practice row"></div>
+  <div class="msg" id="rowMsg" aria-live="polite"></div>
+  <div class="row">
+    <button type="button" class="main" id="rowCheck">Check</button>
+    <button type="button" id="rowHint">Hint</button>
+    <button type="button" id="rowClear">Clear</button>
+    <button type="button" id="next">Next</button>
+  </div>
+  <p class="note rules">Three suns and three moons in every row, and never three of the same side by side. Shaded cells are given.</p>
+  <div class="key" id="key"></div>
+</div>
+
+<h2>The seven on one page</h2>
+<p>In each strip the ringed cells are forced by the others.</p>
+<ol class="seven" id="seven"></ol>
+<p>The first four need only the symbols. The next two read the signs. Along one line you will never meet two equals signs back to back, because three cells would then have to match.</p>
+
+<h2>A full grid</h2>
+<p>In a grid the same rules hold for every row and every column, so each cell you place helps two lines. There are 11,222 legal ways to fill a six by six grid. Five symbols and eight signs cut this one down to a single answer, and the patterns above are enough to reach it without guessing.</p>
+<div class="stage play">
+  <div class="board" id="gridBoard" role="group" aria-label="Practice grid, six rows of six cells"></div>
+  <div class="msg" id="gridMsg" aria-live="polite"></div>
+  <div class="row">
+    <button type="button" class="main" id="gridCheck">Check</button>
+    <button type="button" id="gridHint">Hint</button>
+    <button type="button" id="gridClear">Clear</button>
+  </div>
+</div>
+
+<h2>Where the puzzle comes from</h2>
+<p>I play it as LinkedIn’s Tango. This page is my own exercise for that kind of puzzle and has no connection with LinkedIn. Without the two signs it is an older puzzle known as Takuzu or Binairo, which usually adds a rule that no two rows and no two columns are the same. The Tango rules listed below have no such rule, and nothing here relies on it.</p>
+<p>Every row and the grid were tested against all legal fillings, and each has exactly one answer.</p>
+
+<div class="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>Rules of Tango: Courtney Gibbons, <a href="https://mathvoices.ams.org/featurecolumn/2025/07/01/this-queen-loves-to-tango/">This Queen Loves to Tango!</a>, American Mathematical Society feature column, July 2025.</li>
+    <li>The older puzzle: <a href="https://en.wikipedia.org/wiki/Takuzu">Takuzu</a>, Wikipedia.</li>
+    <li>The counts of 14 rows and 11,222 grids come from listing them all.</li>
+  </ul>
+</div>

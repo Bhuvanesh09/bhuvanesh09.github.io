@@ -1,0 +1,92 @@
+<p class="lede">R² compares your model with guessing the average every time. It is the share of the squared error that your model removes.</p>
+
+<div class="stage wide split">
+  <div>
+    <div class="r2-fig" id="r2Box"><svg id="r2Plot" role="img" aria-label="Scatter plot of 60 points with a fitted line and the mean of y"></svg></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Fitted line</span><span><i style="background:var(--purple)"></i>Mean of y</span><span><i style="background:var(--orange)"></i>Residuals</span></div>
+  </div>
+  <div>
+    <div class="big" id="r2Big"><small>R² =</small> <span id="r2Val">0.69</span></div>
+    <div class="r2-bar" aria-hidden="true"><i id="r2Bar"></i></div>
+    <label for="r2Noise">Noise: <b id="r2NoiseLab">3.0</b></label>
+    <input id="r2Noise" type="range" min="0" max="12" step="0.1" value="3">
+    <div class="row" style="margin-top:.2rem">
+      <button type="button" class="main" id="r2Set">Set R² to 0.24</button>
+      <button type="button" id="r2New">New sample</button>
+    </div>
+    <p class="note r2-say" id="r2Say" aria-live="polite">At zero noise every point sits on the line.</p>
+    <div class="note" id="r2SegLab">Distances to draw</div>
+    <div class="row" id="r2Seg" role="group" aria-labelledby="r2SegLab" style="margin-top:.3rem">
+      <button type="button" data-distances="line" aria-pressed="true">To the line</button>
+      <button type="button" data-distances="mean" aria-pressed="false">To the mean</button>
+      <button type="button" data-distances="none" aria-pressed="false">Neither</button>
+    </div>
+    <dl class="kv">
+      <dt>Explained by the line</dt><dd id="r2Exp"></dd>
+      <dt>Left in the residuals</dt><dd id="r2Res"></dd>
+      <dt>Correlation r</dt><dd id="r2R"></dd>
+      <dt>Typical miss, against guessing the mean</dt><dd id="r2Rmse"></dd>
+    </dl>
+  </div>
+</div>
+<p class="note">60 points from y = 1.5x + noise, with x drawn uniformly from 0 to 10, fitted by ordinary least squares. The noise is Gaussian and the slider sets its standard deviation. A typical miss is the root mean square of the misses.</p>
+
+<h2>Two sets of misses</h2>
+<p>Start with a prediction that ignores x and says the <b class="r2-p">mean of y</b> for every point. Square each miss and add them up. That total is the variation there is to explain.</p>
+<p>Now do the same with your model's misses, the <b class="r2-o">residuals</b>. The fraction of the first total that has gone is R².</p>
+<div class="eq r2-eq"><span>R² = 1 − <span class="fr"><span class="r2-o">Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</span><span class="r2-p">Σ (y<sub>i</sub> − ȳ)²</span></span></span> <span>= 1 − <span class="fr"><span class="r2-o">SS<sub>res</sub></span><span class="r2-p">SS<sub>tot</sub></span></span></span></div>
+<p>Switch the plot between the two distances. When the distances to the line are much shorter than those to the mean, R² is close to 1. When they are about as long, it is close to 0.</p>
+<p>With one predictor and an intercept, R² is the square of the correlation between x and y. Any least squares fit with an intercept, scored on the data it was fitted to, has an R² between 0 and 1.</p>
+
+<h2>What an R² of 0.24 means</h2>
+<p>Suppose a model reports R² = 0.24 on the data it was fitted to. It accounts for 24% of the variance in the outcome, and the other 76% is still in the residuals. Set the plot to 0.24 to see it: the trend is visible, and the points scatter widely around it.</p>
+<p>Variance is in squared units, so 24% sounds like more than it is. Draw the average squared miss as a square, and its side is the typical miss. Taking 24% off the area takes only 13% off the side, because √0.76 ≈ 0.87.</p>
+<div class="stage r2-sq">
+  <svg viewBox="0 0 300 268" role="img" aria-label="A square of side 1 holding a smaller square of side 0.87. The smaller one has 76 percent of the area.">
+    <rect x="50" y="28" width="204" height="204" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)" stroke-width="2"/>
+    <rect x="50" y="54.2" width="177.8" height="177.8" fill="var(--orange)" fill-opacity=".35" stroke="var(--orange)" stroke-width="2"/>
+    <text x="60" y="46" font-size="16">24% removed</text>
+    <text x="139" y="149" text-anchor="middle" font-size="22" font-weight="700">76% left</text>
+    <path d="M50 20H254M50 15V25M254 15V25M50 241H227.8M50 236V246M227.8 236V246" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="152" y="13" text-anchor="middle" font-size="16">1</text>
+    <text x="139" y="262" text-anchor="middle" font-size="16">0.87</text>
+  </svg>
+  <dl class="kv">
+    <dt>Typical miss, guessing the mean</dt><dd>1</dd>
+    <dt>Typical miss, using the model</dt><dd>0.87</dd>
+    <dt>Reduction</dt><dd>13%</dd>
+    <dt>Correlation, if there is one predictor</dt><dd>±0.49</dd>
+  </dl>
+</div>
+<p>So for predicting any single case, a model at 0.24 narrows the error only modestly.</p>
+
+<h3>Is 0.24 good or bad?</h3>
+<p>No threshold works everywhere. It depends on what you compare it with.</p>
+<ul>
+  <li><b>By convention.</b> Cohen's benchmarks for the behavioural sciences call a correlation of 0.5 large, which is an R² of 0.25. With one predictor, 0.24 falls just short of that. With several predictors he used f² = R²/(1−R²), which is 0.32 here, between his medium (0.15) and large (0.35). He recommended these values only when you have no better basis.<sup><a href="#r2-src">1</a></sup></li>
+  <li><b>By field.</b> Outcomes with many unmeasured causes, such as one person's behaviour, health or a single stock's return, often give a low R² even when the model is right and useful. In a tightly controlled physical experiment, 0.24 would suggest something is broken. This is general knowledge and I have no study to cite for it.</li>
+  <li><b>By goal.</b> If you want to know whether x and y are associated, or how much y changes per unit of x, 0.24 can be plenty. With 60 points and one predictor it already gives p ≈ 0.00007 for the slope. If you need precise predictions for single cases, it is usually weak, because of that 13%.</li>
+</ul>
+<p>A single R² is also an estimate. At noise 7.7 the long-run value in this setup is 0.24, yet 90% of samples of 60 points land between about 0.10 and 0.40. Set the noise to 7.7 and press New sample a few times.</p>
+
+<h2>Four datasets with the same R²</h2>
+<p>Francis Anscombe published these in 1973.<sup><a href="#r2-src">2</a></sup> Their means, variances, correlations and fitted lines agree to about two decimal places, and so does R². The straight line is a fair summary of only the first.</p>
+<div class="stage wide r2-four" id="r2Four"></div>
+
+<h2>What R² leaves out</h2>
+<ul>
+  <li><b>Whether the model has the right shape.</b> Curvature, an outlier or one extreme x can all sit behind a respectable R². Plot the residuals.</li>
+  <li><b>Whether x causes y.</b> R² measures association in the data you have.</li>
+  <li><b>Whether it will hold on new data.</b> Add a predictor to a least squares model and R² on the fitted data never goes down, even if the predictor is pure noise. Adjusted R² penalises extra predictors. For prediction, check R² on held-out data. There it can be negative, which means the model did worse than guessing the held-out mean. scikit-learn's <code>r2_score</code> reports it that way.<sup><a href="#r2-src">3</a></sup></li>
+  <li><b>How wide a range of x you sampled.</b> At noise 2, the setup above has a long-run R² of 0.82 for x from 0 to 10. Sample only x from 4 to 6 and it falls to 0.16. The relationship and the noise are the same, but there is less spread in y to explain.</li>
+</ul>
+
+<div class="sources" id="r2-src">
+  <h2>Sources</h2>
+  <ol>
+    <li>Cohen, J. (1988). <i>Statistical Power Analysis for the Behavioral Sciences</i>, 2nd ed. The values and the caveat come from <a href="https://bpb-us-w2.wpmucdn.com/sites.gsu.edu/dist/2/9558/files/2023/03/Cohen-on-small-medium-and-large-effect-sizes.pdf">Roger Bakeman's memo quoting the book</a>.</li>
+    <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <i>The American Statistician</i>, 27(1), pp. 17 to 21. The data matches <a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet">Wikipedia's copy of the table</a>. The R² values are computed on this page.</li>
+    <li>scikit-learn documentation, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score">r2_score</a>.</li>
+  </ol>
+  <p>The figures for 0.24 are arithmetic. The spread between samples comes from 20,000 simulated samples.</p>
+</div>

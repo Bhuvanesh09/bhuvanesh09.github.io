@@ -1,0 +1,307 @@
+.xp .cd {
+  color: var(--blue-t);
+}
+.xp .ci {
+  color: var(--red-t);
+}
+.xp .ca {
+  color: var(--orange-t);
+}
+.xp :is(h2, h3)[id] {
+  scroll-margin-top: 5rem;
+}
+.xp .modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 30rem;
+}
+.xp .modes button {
+  padding-inline: 0.3rem;
+  width: 100%;
+}
+.xp .hero {
+  margin-top: 1rem;
+  align-items: center;
+}
+.xp .tri {
+  position: relative;
+  height: 21rem;
+}
+.xp .tri > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.xp .parts {
+  margin: 0 0 1rem;
+  line-height: 1.4;
+}
+.xp .parts div {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.xp .parts dt {
+  color: var(--soft);
+  font-weight: 400;
+  margin: 0;
+}
+.xp .parts dd {
+  margin: 0;
+  padding: 0;
+}
+.xp .parts .out :is(dt, dd) {
+  font-weight: 700;
+}
+.xp .parts .out dt {
+  color: inherit;
+}
+.xp :is(p:not(.xp-next), li, .jump) a {
+  text-decoration: underline;
+}
+.xp .jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+}
+.xp .jump a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.xp .cmp {
+  margin: 0;
+}
+.xp .cmp :is(th, td) {
+  text-align: left;
+  padding-right: 1rem;
+  width: 28%;
+}
+.xp .cmp tr > :first-child {
+  width: 16%;
+  color: var(--soft);
+  font-weight: 400;
+}
+.xp .cmp thead th {
+  font-size: 1.15rem;
+}
+.xp .cmp tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.xp .cmp i {
+  display: none;
+}
+.xp .q {
+  margin: 0.3rem 0 1rem;
+  outline-offset: 4px;
+}
+.xp .q p {
+  margin: 0.2rem 0;
+}
+.xp .q .so {
+  margin-top: 0.6rem;
+  font-weight: 700;
+}
+.xp .q ul {
+  margin: 0.4rem 0 0.8rem;
+}
+.xp .q h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+.xp .opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.xp .opts.tall {
+  display: grid;
+  max-width: 34rem;
+}
+.xp .opts button {
+  border-radius: 0.6rem;
+  text-align: left;
+  line-height: 1.3;
+}
+.xp .opts button[aria-disabled="true"] {
+  cursor: default;
+  border-color: var(--line);
+  background: transparent;
+}
+.xp .opts button[aria-disabled="true"].right {
+  border: 2px solid var(--green);
+}
+.xp .opts button[aria-disabled="true"].picked:not(.right) {
+  border: 2px dashed var(--soft);
+}
+.xp .opts.tall button {
+  width: 100%;
+}
+.xp .opts small {
+  font-size: 0.9rem;
+  color: var(--soft);
+  margin-left: 0.6em;
+}
+.xp .fb {
+  max-width: 62ch;
+}
+.xp .fb:not(:empty) {
+  margin-top: 1rem;
+}
+.xp .end:not(.on) {
+  display: none;
+}
+.xp .cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 26rem;
+}
+.xp .cards > div {
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.xp .cards button {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  border-radius: 0.6rem;
+  padding: 0.2rem;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+  background: var(--paper);
+}
+.xp .cards button.letter {
+  font: 700 1.7rem var(--math);
+  font-variant-numeric: lining-nums;
+}
+.xp .cards button[aria-pressed="true"] {
+  background: var(--ink);
+}
+.xp .triple {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+.xp .triple input {
+  flex: 1 1 3rem;
+  width: 3rem;
+  min-width: 0;
+}
+.xp .log {
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+.xp .log dt {
+  margin: 0;
+  color: var(--soft);
+  font-weight: 400;
+}
+.xp .log dd {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 2.1rem;
+}
+.xp .log span {
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.55rem;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.xp select {
+  font:
+    1rem "Spectral",
+    serif;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--soft);
+  border-radius: 0.4rem;
+  min-height: 44px;
+  width: 100%;
+  max-width: 26rem;
+  padding: 0.3rem 0.5rem;
+  margin-top: 0.3rem;
+}
+.xp select:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+.xp .terms {
+  font: 700 1.6rem/1.3 var(--math);
+  font-variant-numeric: lining-nums;
+}
+.xp .circles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.xp .circles div {
+  text-align: center;
+  font-family: var(--math);
+  font-variant-numeric: lining-nums;
+}
+.xp .circles svg {
+  width: 100%;
+}
+.xp .three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+@media (max-width: 720px) {
+  .xp .tri {
+    height: 15.5rem;
+  }
+  .xp .three {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .xp .hero {
+    gap: 0.6rem;
+  }
+  .xp .circles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .xp .cmp,
+  .xp .cmp tbody {
+    display: block;
+  }
+  .xp .cmp thead {
+    display: none;
+  }
+  .xp .cmp tr {
+    display: block;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .xp .cmp tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .xp .cmp :is(th, td),
+  .xp .cmp tr > :first-child {
+    display: block;
+    width: auto;
+    border: 0;
+    padding: 0.15rem 0;
+  }
+  .xp .cmp tr > :first-child {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .xp .cmp i {
+    display: inline;
+    font-style: normal;
+  }
+}

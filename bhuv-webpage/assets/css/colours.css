@@ -35,6 +35,14 @@
   --green-t: #1b6b50;
   --red-t: #a23b3b;
 
+  /* Machines in cutaway drawings. --dark is for words on a coloured fill, which stays light in dark mode */
+  --burnt: #7a5a48;
+  --oil: #d9bb6c;
+  --cast: #e4dfd0;
+  --metal: #cfcabc;
+  --web: #a9a497;
+  --dark: #171717;
+
   /* Backgrounds for labels in those text colours */
   --orange-tint: rgb(255 165 79 / 20%);
   --purple-tint: rgb(147 112 219 / 25%);
@@ -91,6 +99,12 @@
   --purple-t: #c4a8f0;
   --green-t: #8fe0c4;
   --red-t: #f0a0a0;
+
+  --burnt: #b48b74;
+  --oil: #927535;
+  --cast: #34322e;
+  --metal: #5d5a53;
+  --web: #7d796f;
 
   --orange-tint: rgb(255 165 79 / 25%);
   --purple-tint: rgb(147 112 219 / 30%);
