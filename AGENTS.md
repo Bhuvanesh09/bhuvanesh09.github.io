@@ -14,7 +14,7 @@ In `checks/`, with Node 24 and the Hugo version named in `.github/actions/instal
     npm ci && npx playwright install chromium
     npm run check
 
-Every pull request runs the same as "Site checks". The "Pictures" run never fails: open its summary to see which pages look different, and make sure you meant each one.
+Every pull request runs the same as "Site checks". The "Pictures" run never fails: open its summary to see which pages look different, and make sure you meant each one. `leave-20-percent-empty` moves and `reasoning-gym` shuffles its questions, so those two can differ on every run.
 
 ## Where to look
 
