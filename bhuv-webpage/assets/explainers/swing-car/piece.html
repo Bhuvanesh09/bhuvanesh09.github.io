@@ -1,0 +1,93 @@
+<p class="lede">A swing car (also sold as a wiggle car or plasma car) has no pedals and no motor. You wiggle the steering wheel and it goes, because the front wheels sit behind the steering pivot and the tyres grip sideways.</p>
+
+<div id="scRide">
+<div class="stage wide split sc">
+  <div>
+    <div class="sc-view" id="scSimBox">
+      <canvas id="scSim" role="img" aria-label="The car from above, rolling over a half-metre grid, with the grip force on its front wheels, the forward part of that force, and the path the front wheels have taken"></canvas>
+      <div class="sc-hud num"><b id="scV">0.00 m/s</b><span id="scX">0.0 m from the start</span></div>
+    </div>
+    <div class="key"><span><i style="background:var(--orange)"></i>Grip on the front wheels</span><span><i style="background:var(--green)"></i>Its push along the track</span><span><i style="background:var(--blue)"></i>Front wheel path</span></div>
+    <p class="sc-verdict" id="scVerdict" aria-live="polite">Starting from rest.</p>
+  </div>
+  <div>
+    <div class="row sc-exp" id="scExp" role="group" aria-label="Setups to try">
+      <button type="button" data-e="usual" aria-pressed="true">Usual ride</button>
+      <button type="button" data-e="zero" aria-pressed="false">No offset</button>
+      <button type="button" data-e="lead" aria-pressed="false">Wheels in front</button>
+      <button type="button" data-e="ice" aria-pressed="false">Ice</button>
+      <button type="button" data-e="frantic" aria-pressed="false">Frantic</button>
+      <button type="button" data-e="small" aria-pressed="false">Small and quick</button>
+    </div>
+    <div class="sc-sliders">
+      <div><label for="scA">Wiggle angle <b id="scAv"></b></label><input id="scA" type="range" min="0" max="50" step="1"></div>
+      <div><label for="scF">Swings a second <b id="scFv"></b></label><input id="scF" type="range" min="0.3" max="3" step="0.1"></div>
+      <div><label for="scD">Wheel offset <b id="scDv"></b></label><input id="scD" type="range" min="-15" max="15" step="1"></div>
+      <div><label for="scM">Tyre grip <b id="scMv"></b></label><input id="scM" type="range" min="0" max="0.9" step="0.03"></div>
+    </div>
+    <div class="row">
+      <button type="button" class="main" id="scPlay">Pause</button>
+      <button type="button" id="scSlow" aria-pressed="false">Slow motion</button>
+      <button type="button" id="scAgain">Start again</button>
+    </div>
+    <dl class="kv">
+      <dt>Average push along the track</dt><dd id="scPush">–</dd>
+      <dt>Work from your arms, per metre</dt><dd id="scWork">–</dd>
+      <dt>Time the front tyres skid</dt><dd id="scSkid">–</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>What happens at the front wheels</h2>
+<p>This is the same ride, close up, with the pivot held still and the track running left to right. Arrows are scaled to the biggest force in each swing. The trace shows the green arrow over the last two swings.</p>
+<div class="stage wide even sc">
+  <div>
+    <div class="sc-view sc-low" id="scZoomBox"><canvas id="scZoom" role="img" aria-label="Close-up of the steering pivot, the wheel behind it, the grip force at right angles to the wheel and the part of it that points along the track"></canvas></div>
+  </div>
+  <div>
+    <div class="sc-view sc-low" id="scTraceBox"><canvas id="scTrace" role="img" aria-label="The push along the track over the last two swings, above zero when it points forward and below zero when it points backward, with its average"></canvas></div>
+  </div>
+</div>
+</div>
+
+<h2>Step by step</h2>
+<ol>
+  <li><b>You twist the steering wheel.</b> The front wheels sit a few centimetres behind the pivot, so twisting swings them sideways as well as turning them.</li>
+  <li><b>The tyres resist sliding.</b> A wheel rolls easily along its heading and resists going sideways. The ground pushes back at right angles to the wheel (orange), and the nose of the car moves instead.</li>
+  <li><b>The wheel is turned, so the push is angled.</b> Part of the orange force points along the track (green).</li>
+  <li><b>The angle suits the push.</b> At each end of a swing the nose has to stop going one way and start going the other. The front tyres supply that force, and the wheels are turned as far as they go just then, in the direction that tips the force forward. At the other end the force and the angle have both flipped, so it tips forward again.</li>
+  <li><b>Forward wins on average.</b> From rest, the push is forward for most of each swing. Once the car is rolling, the turned wheels also steer it, which shifts the timing, and the push points backward for part of the swing. The average stays forward, and the car gains speed until rolling resistance balances it. Press Start again and you can watch the peaks slide away from the ends of the swings.</li>
+  <li><b>The energy comes from your arms.</b> The grip only redirects it. A skater pushing sideways against an angled blade is a fair picture of it, though the mechanics aren't the same.</li>
+</ol>
+
+<h2>The same argument as a formula</h2>
+<p>For small wiggles, a car that is barely moving and tyres that never slide, I get this average push:</p>
+<div class="eq">F ≈ m · d · <span class="fr"><span>k² + c² + c·d</span><span>(L − d)²</span></span> · average of φ̇²</div>
+<p>Here <span class="m">d</span> is how far the wheels sit behind the pivot, <span class="m">φ̇</span> is how fast you turn the steering, <span class="m">L</span> is the distance from rear axle to pivot, <span class="m">c</span> from rear axle to centre of mass, <span class="m">m</span> is the mass and <span class="m">k</span> how widely it is spread about its centre (the radius of gyration).</p>
+<p>The <span class="m">d</span> in front explains two of the setups above. With no offset there is no push. With this car's numbers the bracket stays positive, so putting the wheels in front of the pivot flips the sign and the car reverses. The push also grows with the square of angle times rate, for as long as the tyres hold.</p>
+
+<h2>Wiggling harder stops helping</h2>
+<p>The tyres can only push so hard. Beyond that they skid, and more and more of the work goes into scrubbing the floor. These are the model's speeds after a minute, with a 12 cm offset and a dry floor:</p>
+<div class="scroll"><table id="scTable">
+  <thead><tr><th>Angle, swings a second</th><th>Speed, m/s</th><th>Work per metre</th><th>Skidding</th></tr></thead>
+  <tbody>
+    <tr><td>±10° at 1.6</td><td>1.06</td><td>3.4 J</td><td>none</td></tr>
+    <tr><td>±20° at 0.8</td><td>1.05</td><td>3.5 J</td><td>none</td></tr>
+    <tr><td>±20° at 1.0</td><td>1.59</td><td>5.5 J</td><td>none</td></tr>
+    <tr><td>±20° at 1.2</td><td>2.18</td><td>7.8 J</td><td>25%</td></tr>
+    <tr><td>±30° at 1.4</td><td>1.83</td><td>19 J</td><td>88%</td></tr>
+    <tr><td>±50° at 2.6</td><td>0.52</td><td>213 J</td><td>99%</td></tr>
+  </tbody>
+</table></div>
+<p>While the tyres hold, the work per metre depends almost entirely on your speed. Small, quick wiggles and wide, slow ones cost about the same in the first two rows. Gentle riding is cheap because it is slow. A little skidding at the peak still buys speed. Past that, pushing harder makes the car slower and each metre dearer.</p>
+
+<h2>What the model leaves out</h2>
+<p>I built this to show the mechanism, not to predict a real car. It is one rigid body in two dimensions, 30 kg with its rider, and all its dimensions are my estimates. There is one contact point at each axle. Each tyre resists sideways slip up to a limit of grip times load, and rolling resistance is light and grows with speed. The steering follows a smooth sine wave.</p>
+<p>It ignores the rider leaning, the weight of the steering assembly and any give in the tyres. Trust the directions (forward with trailing wheels, nothing with no offset, almost nothing on ice, backward with leading wheels) more than the numbers.</p>
+
+<div class="sources">
+  <h2>Sources</h2>
+  <p>P. S. Krishnaprasad and D. P. Tsakiris, <a href="https://user.eng.umd.edu/~krishna/images/DynSyst_RR.pdf">Oscillations, SE(2)-snakes and motion control: a study of the Roller Racer</a>, Dynamical Systems 16(4), 2001. The rigorous treatment of a close cousin of this toy. The no-slide constraints alone don't settle how it moves. A momentum equation does the rest.</p>
+  <p>R. Levy, A. Dantus, Z. Yu and Y. Or, <a href="https://arxiv.org/abs/2506.19112">Analysis and experiments of the dissipative Twistcar: direction reversal and asymptotic approximations</a>, arXiv 2506.19112. They show that the direction can also reverse with the vehicle's shape and weight distribution, and built a robot that does it when a heavy block is added or removed. So trailing wheels mean forward for proportions like this car's, not for every one.</p>
+  <p>The formula, the table and the step-by-step argument come from my own model, not from these papers.</p>
+</div>
