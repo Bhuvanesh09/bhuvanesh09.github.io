@@ -8,6 +8,8 @@ const addresses = readFileSync(new URL("addresses.txt", import.meta.url), "utf8"
   .split("\n")
   .filter(Boolean);
 
+test.setTimeout(60_000); // axe needs a while for a post with much code
+
 /** How long to wait until colours have stopped fading, in milliseconds. */
 const fade = 300;
 
@@ -16,6 +18,8 @@ async function open(page: Page, address: string): Promise<void> {
   await watch(page); // keeps the analytics tag out
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(address, { waitUntil: "networkidle" });
+  // In lists of posts an invisible link lies over each item, and axe can't judge the colours underneath it.
+  await page.addStyleTag({ content: ":is(.cover-link, .xp-item > a) { inset: auto !important }" });
   await page.waitForTimeout(fade);
 }
 
@@ -46,6 +50,7 @@ for (const address of addresses) {
 /** Runs in the page before its own scripts, and remembers which elements react to a mouse or a finger. */
 function recordListeners(): void {
   const pointer = new Set(["click", "mousedown", "mouseup", "pointerdown", "touchstart", "dragstart"]);
+  // oxlint-disable-next-line typescript/unbound-method -- Reflect.apply passes "this" on
   EventTarget.prototype.addEventListener = new Proxy(EventTarget.prototype.addEventListener, {
     apply(add, target: EventTarget, [type, ...rest]: Parameters<EventTarget["addEventListener"]>) {
       if (pointer.has(type) && target instanceof Element) target.setAttribute("data-pointer", type);

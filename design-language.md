@@ -21,11 +21,13 @@ The linter fails on a colour written anywhere else in the stylesheets.
 - The page is cream paper with dark text. In dark mode the page is near black with light text.
 - Blue, orange, purple, green and red are for lines and fills in plots and drawings, in that order.
 - Those five are too light for text on the paper. For text in the same colours use the names ending in `-t`, like `--blue-t`. A test checks that they stay readable in both modes.
+- Everything a reader can press works from the keyboard too, and shows when it has focus. `checks/accessibility.spec.ts` checks this on every page.
 - One idea keeps one colour everywhere it appears: the drawing, the label and the sentence.
 
 ## Type
 
-- Headings are in Junicode, bold and slightly narrow.
+- Headings are in Junicode, bold and slightly narrow. The site loads a trimmed copy. `fonts/trim_junicode.py` makes it and says how to add a character.
+- Headings go down one level at a time: `##` under the page title, then `###`. Screen reader users move around by them.
 - Everything else is in Spectral.
 - Code in explainers is in Fira Code. Code in posts uses the monospace font of the reader's own device.
 
@@ -38,7 +40,7 @@ The linter fails on a colour written anywhere else in the stylesheets.
 
 - Use the `image` and `video` shortcodes, with a sentence in `alt` that says what is shown.
 - Pictures are resized and converted when the site is built. Animations are MP4 files, not GIFs. The command to convert one is in `bhuv-webpage/layouts/_shortcodes/video.html`.
-- Nothing a page loads may be over 2 MB. A check fails if it is.
+- Nothing a page loads may be over 2 MB, and the whole page has limits too, in `checks/weight.ts`. A check fails above them.
 
 ## Character
 
