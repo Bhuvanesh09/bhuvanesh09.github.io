@@ -152,6 +152,7 @@ test("the phone menu works without a mouse", async ({ page }) => {
 
 test("pages that leave people out are caught", async ({ page }) => {
   await page.addInitScript(recordListeners);
+  await watch(page);
   await page.goto("/404.html"); // any page will do, its content is replaced
   await page.evaluate(() => {
     const style = document.createElement("style");

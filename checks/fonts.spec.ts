@@ -40,6 +40,7 @@ for (const address of addresses) {
 }
 
 test("a character the font lacks is caught", async ({ page }) => {
+  await watch(page);
   await page.goto("/404.html", { waitUntil: "networkidle" });
   await page.locator("h1").evaluate((heading) => (heading.textContent = "Привет"));
   expect((await inOtherFonts(page)).join()).toContain('in "Привет"');
