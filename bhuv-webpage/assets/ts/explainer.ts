@@ -25,7 +25,13 @@ export type Colour =
   | "orange-t"
   | "purple-t"
   | "green-t"
-  | "red-t";
+  | "red-t"
+  | "burnt"
+  | "oil"
+  | "cast"
+  | "metal"
+  | "web"
+  | "dark";
 
 /** For SVG and HTML. */
 export const cssColour = (name: Colour): string => `var(--${name})`;

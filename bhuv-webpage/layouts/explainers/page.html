@@ -1,24 +1,19 @@
 {{ define "main" }}
 {{ $folder := printf "explainers/%s/" .File.ContentBaseName }}
-{{ $script := resources.Get (print $folder "main.ts") }}
-{{ if not $script }}
-{{ with resources.Get "explainers.js" | minify | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{ end }}
-{{ end }}
 <article>
   <header class="page-header xp-header">
     <h1>{{ .Title }}</h1>
     {{ partial "explainer-meta.html" . }}
   </header>
   <section class="xp not-prose">
-    {{ with or (resources.Get (print $folder "piece.html")) (.Resources.Get "piece.html") }}{{ .Content | safeHTML }}{{ else }}{{ errorf "%s has no assets/%spiece.html" .Path $folder }}{{ end }}
+    {{ with resources.Get (print $folder "piece.html") }}{{ .Content | safeHTML }}{{ else }}{{ errorf "%s has no assets/%spiece.html" .Path $folder }}{{ end }}
     <p class="xp-next"><a href="{{ .Parent.RelPermalink }}">← All {{ lower .Parent.Title }}</a></p>
   </section>
 </article>
-{{ with $script }}
+{{ with resources.Get (print $folder "main.ts") }}
 {{ with . | js.Build (dict "minify" true "target" "es2022") | fingerprint }}
 <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{ end }}
+{{ else }}{{ errorf "%s has no assets/%smain.ts" .Path $folder }}
 {{ end }}
 {{ end }}

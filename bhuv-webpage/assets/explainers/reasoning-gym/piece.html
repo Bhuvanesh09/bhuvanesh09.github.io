@@ -1,0 +1,129 @@
+<p class="lede">Take a rule, a case and a result. Given any two you can infer the third, and which two you start from decides the kind of reasoning and how far to trust the answer.</p>
+
+<div class="stage wide">
+  <div class="modes" id="modes" role="group" aria-label="Kind of reasoning">
+    <button type="button" data-kind="deduction" aria-pressed="true">Deduction</button>
+    <button type="button" data-kind="induction" aria-pressed="false">Induction</button>
+    <button type="button" data-kind="abduction" aria-pressed="false">Abduction</button>
+  </div>
+  <div class="split hero">
+    <div class="tri" id="triBox"><svg id="tri" role="img"></svg></div>
+    <div>
+      <dl class="parts" id="parts"></dl>
+      <div id="take" aria-live="polite"></div>
+      <div class="row" id="examples" role="group" aria-label="Example">
+        <button type="button" data-example="beans" aria-pressed="true">Beans</button>
+        <button type="button" data-example="load-balancer" aria-pressed="false">Load balancer</button>
+        <button type="button" data-example="swans" aria-pressed="false">Swans</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p>Rule, case and result, and the beans, come from a paper Charles Sanders Peirce published in 1878. The triangle is a way to draw them. The rest of the page is practice. Only your first answer to each exercise is scored, and reloading starts the score again.</p>
+<nav class="jump" aria-label="On this page">
+  <a href="#mixed">Which kind is it?</a><a href="#deduction">Deduction</a><a href="#induction">Induction</a><a href="#abduction">Abduction</a><a href="#score">Your score</a><a href="#plan">Training plan</a>
+</nav>
+
+<h2>The three side by side</h2>
+<div class="stage wide"><table class="cmp" id="cmp"></table></div>
+<p>Deduction is often described as going from the general to the specific. That fits the triangle, but it isn't the definition: "x and y are even, so x + y is even" is general at both ends. What makes it deduction is that the conclusion can't fail if the premises hold.</p>
+
+<h2 id="mixed">Which kind is it?</h2>
+<p>Name the move each argument is trying to make, whether or not it succeeds. A failed proof still counts as an attempt at deduction.</p>
+<div class="stage" id="mix"></div>
+
+<h2 id="deduction" class="cd">Deduction: does it have to follow?</h2>
+<p>An argument is <b>valid</b> if the conclusion follows from the premises, true or not. It is <b>sound</b> if it is valid and the premises are true. It helps to swap the words for P, Q and R in your head and look at the form.</p>
+<h3>Valid or invalid?</h3>
+<p>Judge only whether the conclusion follows.</p>
+<div class="stage" id="val"></div>
+<h3>Knights and knaves</h3>
+<p>Knights always tell the truth and knaves always lie. A and B are each one or the other.</p>
+<div class="stage" id="kk"></div>
+<h3>The four-card problem</h3>
+<p>Turn over the cards you need to check the rule, and no others. In Peter Wason's study, fewer than one person in ten got the first version right.</p>
+<div class="stage" id="wason"></div>
+
+<h2 id="induction" class="ci">Induction: how far does the evidence reach?</h2>
+<p>An induction always says more than its evidence. Bigger samples, fairer samples and tests that could have failed all make it stronger.</p>
+<h3>The 2-4-6 game</h3>
+<p>I have a hidden rule about three numbers, and 2, 4, 6 follows it. Test any triples you like, then name the rule.</p>
+<div class="stage">
+  <form class="triple" id="testForm" novalidate>
+    <input id="t1" type="number" step="any" value="1" aria-label="First number"><input id="t2" type="number" step="any" value="2" aria-label="Second number"><input id="t3" type="number" step="any" value="3" aria-label="Third number"><button class="main">Test</button>
+  </form>
+  <dl class="log"><dt>Fits</dt><dd id="fits"></dd><dt>Doesn't fit</dt><dd id="misses"></dd></dl>
+  <p class="note" id="testSay" aria-live="polite"></p>
+  <form id="guessForm">
+    <label for="guess">The hidden rule is</label>
+    <select id="guess"></select>
+    <div class="row"><button class="main" id="guessGo">Guess</button><button type="button" id="newRule">New hidden rule</button></div>
+  </form>
+  <div class="fb" id="guessSay" aria-live="polite"></div>
+  <p class="note" id="guessTally"></p>
+</div>
+<p class="note">Picking from a list makes this easier than Wason's 1960 version, where the rule was "three numbers in increasing order" and people had to think of it themselves. Of 29 students, 6 got there without announcing a wrong rule first.</p>
+<h3>What comes next?</h3>
+<p>Find the pattern I most likely have in mind. The last one is a trap worth falling into.</p>
+<div class="stage" id="seq"></div>
+<h3>Which is stronger?</h3>
+<p>Which argument gives better grounds for its own conclusion? The figures are made up.</p>
+<div class="stage" id="str"></div>
+
+<h2 id="abduction" class="ca">Abduction: what would explain this?</h2>
+<p>Pick the explanation that best accounts for all the facts, then see whether it survives a new clue. Four things to weigh:</p>
+<ul>
+  <li><b>Coverage.</b> It explains every fact, not only the vivid one.</li>
+  <li><b>Plausibility.</b> It was likely before you saw the evidence.</li>
+  <li><b>Economy.</b> It needs few extra assumptions.</li>
+  <li><b>Testability.</b> It predicts something you can check next.</li>
+</ul>
+<div class="stage" id="cases"></div>
+
+<h2 id="score">Your score</h2>
+<table id="board"></table>
+<p class="note" id="boardNote"></p>
+
+<h2 id="plan">Training plan</h2>
+<p>If one row of the score is lagging, start there. For each kind, this is where it earns its keep at work, one habit to build, and the way it usually goes wrong.</p>
+<div class="three">
+  <div><h3 class="cd">Deduction</h3>
+    <p><b>Use it for</b> specs, proofs, access rules, types and schemas: anywhere a conclusion has to follow.</p>
+    <p><b>Habit.</b> Write the premises out, then ask whether they could all be true while the conclusion is false.</p>
+    <p><b>Goes wrong</b> by running a rule backwards ("a bug turns the build red; the build is red, so there's a bug"), or by reasoning perfectly from a false premise.</p></div>
+  <div><h3 class="ci">Induction</h3>
+    <p><b>Use it for</b> A/B tests, benchmarks, evals, scaling trends and base rates.</p>
+    <p><b>Habit.</b> Ask how the sample was drawn, how big it is, and what result would have changed your mind. Then go and look for that result.</p>
+    <p><b>Goes wrong</b> with small or biased samples, and with only running the tests you expect to pass.</p></div>
+  <div><h3 class="ca">Abduction</h3>
+    <p><b>Use it for</b> debugging, root causes, a surprising metric, a result nobody predicted.</p>
+    <p><b>Habit.</b> Write down three rival explanations before choosing one, and for each, something it predicts that the others don't.</p>
+    <p><b>Goes wrong</b> by stopping at the first story that fits, or by treating timing ("it broke right after the deploy") as proof.</p></div>
+</div>
+<h3>Ten minutes a day</h3>
+<ol>
+  <li>Five arguments from <a href="#mixed">Which kind is it?</a> (2 minutes)</li>
+  <li>Four valid-or-invalid items and one knights puzzle (3 minutes)</li>
+  <li>One round of 2-4-6 in under eight tests, at least two of them triples that your current guess says should fail (3 minutes)</li>
+  <li>One abduction case, naming the rivals out loud before you choose (2 minutes)</li>
+</ol>
+<p class="note">The routine and its timings are a suggestion. I know of no evidence that this one makes anyone reason better.</p>
+
+<h2>How the three connect</h2>
+<p>They work as a loop, which is roughly how science and debugging run. You <b class="ca">abduce</b> a hypothesis, <b class="cd">deduce</b> what it predicts, and <b class="ci">induce</b> from the test results whether to keep it.</p>
+<p>One way to put numbers on the abduction step is Bayes' rule. Rank each hypothesis H by how well it predicts the evidence E, times how likely it was beforehand:</p>
+<div class="eq">P(H | E) ∝ P(E | H) · P(H)</div>
+
+<div class="sources">
+  <h2>Where these come from</h2>
+  <ul>
+    <li>Rule, case, result and the beans: C. S. Peirce, "<a href="https://cspeirce.omeka.net/items/show/7">Deduction, Induction, and Hypothesis</a>", <i>Popular Science Monthly</i> 13, August 1878, pp. 470–482. He called the third kind hypothesis there, and abduction later.</li>
+    <li>I use abduction in the usual modern sense, inference to the best explanation. Peirce's own later meaning was forming the hypothesis in the first place, with deduction and induction as the stages that test it: <a href="https://plato.stanford.edu/entries/abduction/peirce.html">Stanford Encyclopedia of Philosophy</a>.</li>
+    <li>The 2-4-6 game: P. C. Wason, "<a href="https://bear.warrington.ufl.edu/brenner/mar7588/Papers/wason-qjep1960.pdf">On the failure to eliminate hypotheses in a conceptual task</a>", <i>Quarterly Journal of Experimental Psychology</i> 12, 1960, pp. 129–140.</li>
+    <li>The four cards: P. C. Wason, "Reasoning", in <i>New Horizons in Psychology</i>, 1966. The share of correct answers is as reported on <a href="https://en.wikipedia.org/wiki/Wason_selection_task">Wikipedia</a>. The drinking rule follows R. A. Griggs and J. R. Cox, "The elusive thematic-materials effect in Wason's selection task", <i>British Journal of Psychology</i> 73, 1982, pp. 407–420.</li>
+    <li>Knights and knaves: made popular by Raymond Smullyan, <i>What Is the Name of This Book?</i>, 1978.</li>
+    <li>1, 2, 4, 8, 16, 31: <a href="https://en.wikipedia.org/wiki/Dividing_a_circle_into_areas">Moser's circle problem</a>.</li>
+    <li>Every other argument, case and figure is an invented practice example. What they assume about cars, dew and dogs is general knowledge.</li>
+  </ul>
+</div>

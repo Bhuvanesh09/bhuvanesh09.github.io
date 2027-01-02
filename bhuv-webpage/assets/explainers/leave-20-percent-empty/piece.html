@@ -1,0 +1,84 @@
+<p class="lede">Keep about a fifth of your time unbooked and you can start on a rare, valuable thing before it goes stale. These two desks get the same opportunities at the same moments. You choose how tightly yours is booked.</p>
+
+<div class="stage wide">
+  <div class="desks" id="deskBox"><canvas id="desks" role="img" aria-label="Two people at desks, each with a queue of tasks. The desk booked to 80% has a short queue and catches more opportunities. The tightly booked desk has a long queue, and most opportunities go stale in it."></canvas>
+    <div class="tag" aria-hidden="true"><b>Booked to 80%</b><br><span class="wait"><span id="waitA">0</span> waiting</span></div>
+    <div class="tag count" aria-hidden="true"><b class="hit">Caught <span id="hitA">0</span></b> &nbsp; <b class="miss">Stale <span id="missA">0</span></b></div>
+    <div class="tag second" aria-hidden="true"><b class="you">You, <span id="youTag">98%</span></b><br><span class="wait"><span id="waitB">0</span> waiting</span></div>
+    <div class="tag second count" aria-hidden="true"><b class="hit">Caught <span id="hitB">0</span></b> &nbsp; <b class="miss">Stale <span id="missB">0</span></b></div>
+  </div>
+  <div class="key"><span><i style="background:var(--blue)"></i>Routine task</span><span><i style="background:var(--orange)"></i>Opportunity, with a ring showing the time left to start it</span></div>
+  <div class="even">
+    <div>
+      <label for="rho">How booked are you? <b id="rhoLab">98%</b></label>
+      <input id="rho" type="range" min="50" max="98" step="1" value="98">
+      <div class="row" style="margin-top:.2rem">
+        <button type="button" class="main" id="play">Pause</button>
+        <button type="button" id="speed" aria-pressed="false">Speed 1×</button>
+        <button type="button" id="skip">Skip ahead</button>
+        <button type="button" id="again">Start again</button>
+      </div>
+    </div>
+    <table class="live">
+      <thead><tr><th>After <span id="clock">0</span> task lengths</th><th>80%</th><th class="you">You, <span id="youHead">98%</span></th></tr></thead>
+      <tbody>
+        <tr><td>Opportunities caught</td><td id="caughtA">0</td><td id="caughtB">0</td></tr>
+        <tr><td>Went stale</td><td id="staleA">0</td><td id="staleB">0</td></tr>
+        <tr><td>Routine tasks done</td><td id="doneA">0</td><td id="doneB">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="note">A task length is how long one task takes on average. Skip ahead runs 1,000 of them at once. Both desks have already been working for a while when the count starts.</p>
+
+<h2>The queue grows faster than the work</h2>
+<p>When tasks turn up at random and take a random time, a new one waits on average ρ/(1−ρ) task lengths before you start it, where ρ is the share of your time that's booked. That is also how many tasks it finds ahead of it, counting the one in your hands. I <a href="../queue-formula/">derive the formula separately</a>.</p>
+<div class="stage">
+  <div class="note" id="aheadCap">Tasks ahead of a new one, on average, including the one in hand</div>
+  <div class="ahead" id="ahead"></div>
+</div>
+<p>From 50% to 80% you take on 30 more points of work and the queue grows by three tasks. From 80% to 98% you take on 18 more points and it grows by 45, to about twelve times the length.</p>
+<p>A 98% queue does still empty. It does so rarely, and each time a backlog forms there is almost no spare time to clear it with.</p>
+
+<h2>The payoff is in the things that can't wait</h2>
+<p>Routine work waits for you. Opportunities don't: a collaborator who needs an answer this week, a bug that's cheap to fix today, a deal with a deadline. In this model one turns up every twenty task lengths on average, however booked you are, and goes stale if you haven't started it within two.</p>
+<p>The packed person isn't lazy. At 98% there are on average more than 13 task lengths of promised work in front of anything new, and the opportunity can only wait for two. They do get through more routine work. Whether that makes up for it depends on what an opportunity is worth.</p>
+
+<div class="stage wide split">
+  <div class="total" id="totalBox"><svg id="total" role="img" aria-label="Long-run value per task length against how booked you are, split into routine tasks and opportunities"></svg></div>
+  <div>
+    <label for="worth" style="margin-top:0">One opportunity is worth <b id="worthLab">13</b> routine tasks</label>
+    <input id="worth" type="range" min="5" max="40" step="1" value="13">
+    <label for="rho2">How booked are you? <b id="rhoLab2">98%</b></label>
+    <input id="rho2" type="range" min="50" max="98" step="1" value="98">
+    <table>
+      <thead><tr><th>In the long run</th><th>80%</th><th class="you">You, <span id="youHead2">98%</span></th></tr></thead>
+      <tbody>
+        <tr><td>Opportunities caught</td><td>52%</td><td id="lrCaught">18%</td></tr>
+        <tr><td>Routine tasks per task length</td><td>0.75</td><td id="lrRoutine">0.93</td></tr>
+        <tr><td>Time with nothing to do</td><td>22%</td><td id="lrFree">6%</td></tr>
+        <tr><td>Value per task length</td><td id="lrTotalA">1.09</td><td id="lrTotal">1.05</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<p id="verdict" aria-live="polite">At 98% booked you give up 3.8% of the best total. The best setting is 81%, and anywhere from 72% to 89% comes within 1% of it.</p>
+<p>The top of the curve is wide and flat, so being a few points off costs almost nothing. With an opportunity worth 13, 80% is a round number near the middle of a broad range.</p>
+
+<h2>Slack is not idle time</h2>
+<p>The spare 20% pays only if it stays free. If it quietly fills with scrolling or low-stakes tinkering, you've lowered your output and gained nothing. Keep it clear of standing commitments and use it to absorb surprises, to think without a deadline, and to move fast when something unusually valuable turns up.</p>
+<p>One test: if a great opportunity landed on your desk this afternoon, could you start on it today without breaking a promise?</p>
+
+<h2>The fine print</h2>
+<ul>
+  <li><b>80% isn't a law.</b> It comes from assuming that an opportunity is worth 13 routine tasks, a number picked for the example, not measured. At 20 the best setting falls to about 65%. At 10 the 98% desk already beats the 80% one, and at 8 or below you should pack your calendar.</li>
+  <li><b>Jumping the queue changes the answer.</b> If opportunities go to the front of the line, without even interrupting the task in hand, the 98% desk catches about 86% of them. Then slack buys little. It matters when your calendar is full of promises you can't move.</li>
+  <li><b>Predictable work can run hotter.</b> Fixed-length tasks halve the average wait, and evenly spaced arrivals cut it further. That's one reason a factory line can run closer to full than an emergency room.</li>
+  <li><b>Stress and mistakes aren't in the model.</b> They may well rise as you run hotter, but this maths doesn't show it. Late routine work costs nothing here either, which flatters the packed desk.</li>
+</ul>
+
+<div class="sources">
+  <h2>How the numbers were made</h2>
+  <p>Each desk is a single-server queue, first come first served, with random (Poisson) arrivals and exponentially distributed task lengths. "Booked" is the work offered, opportunities included, as a share of capacity. The packed desk ends up a little less busy than its setting because the stale opportunities never get done.</p>
+  <p>The long-run figures are exact for this model. They were checked against a separate simulation, six runs of 12 million task lengths at each of 25 settings, and the two agree to within 0.1 percentage points. The queue-jumping figure comes from simulation alone. The live desks are short runs and wobble a lot, and the opening stretch was picked because it shows the difference clearly.</p>
+</div>

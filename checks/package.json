@@ -15,7 +15,7 @@
     "browser": "playwright test",
     "pictures": "playwright test --config pictures.config.ts",
     "check": "npm run types && npm run lint && npm run unit && npm run content && npm run build && npm run site && npm run html && npm run browser",
-    "lint": "cd .. && oxlint --config checks/oxlint.json --ignore-pattern bhuv-webpage/assets/explainers.js checks bhuv-webpage/assets && cd checks && stylelint \"../bhuv-webpage/assets/**/*.css\" && prettier --check . \"../bhuv-webpage/assets/**/*.{ts,css,json}\"",
+    "lint": "cd .. && oxlint --config checks/oxlint.json checks bhuv-webpage/assets && cd checks && stylelint \"../bhuv-webpage/assets/**/*.css\" && prettier --check . \"../bhuv-webpage/assets/**/*.{ts,css,json}\"",
     "format": "prettier --write . \"../bhuv-webpage/assets/**/*.{ts,css,json}\""
   },
   "devDependencies": {
