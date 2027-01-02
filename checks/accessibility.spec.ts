@@ -139,6 +139,7 @@ test("the phone menu works without a mouse", async ({ page }) => {
 
   await menu.press("Enter");
   await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await page.waitForTimeout(fade); // until it has slid over the page
   expect(await problems(page)).toEqual([]);
   await page.keyboard.press("Tab");
   await expect(about).toBeFocused();
