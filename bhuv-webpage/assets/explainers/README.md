@@ -17,5 +17,3 @@ Each explainer is a page in `content/explainers/<name>/` and its working parts i
 Take the known answers from outside the code: a textbook value, a number quoted in the text, a limit such as zero load, or a simulation that doesn't use the formula. An answer copied from the program's own output proves nothing.
 
 Then add the address to `checks/addresses.txt` and run `npm run check` in `checks/`.
-
-A few explainers still have everything in `content/explainers/<name>/piece.html`, with `assets/explainers.js` behind them. Don't copy those.

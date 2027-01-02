@@ -25,9 +25,6 @@ for (const dark of [false, true]) {
       }, dark);
       await page.goto(address, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);
-      // The closed phone menu waits just below the screen, where a full-page picture would show it over the text.
-      // ".nav-wrapper" is its name in the old templates, and this line can go once they are no longer live.
-      await page.addStyleTag({ content: "@media (max-width: 1023px) { .nav-wrapper { visibility: hidden !important } }" });
       await page.waitForTimeout(500);
       await expect(page).toHaveScreenshot(`${address.replaceAll("/", "-")}${dark ? "dark" : "light"}.png`, {
         fullPage: true,

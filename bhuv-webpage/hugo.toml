@@ -33,8 +33,3 @@ main = [
 
 [markup.goldmark.renderer]
 unsafe = true
-
-# Newer Hugo refuses .html files under content/ unless told otherwise. The
-# explainers' piece.html files need them. This is the default list minus HTML.
-[security]
-allowContent = ['! ^text/org$']
