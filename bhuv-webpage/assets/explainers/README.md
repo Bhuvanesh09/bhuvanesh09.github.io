@@ -9,7 +9,7 @@ Each explainer is a page in `content/explainers/<name>/` and its working parts i
 | `assets/explainers/<name>/piece.html` | the words and the empty places for drawings, with ids. No scripts or styles |
 | `assets/explainers/<name>/piece.css` | styles for this piece only. Colours come from `assets/css/colours.css` |
 | `assets/explainers/<name>/model.ts` | the calculations, with nothing about the page |
-| `assets/explainers/<name>/main.ts` | drawing and controls. Use the helpers in `assets/ts/explainer.ts` |
+| `assets/explainers/<name>/main.ts` | drawing and controls. Use the helpers in `assets/ts/explainer.ts`, and `assets/ts/canvas.ts` for a canvas |
 | `checks/explainers/<name>.test.ts` | the calculations against known answers |
 
 `queue-formula` is the one to copy.
