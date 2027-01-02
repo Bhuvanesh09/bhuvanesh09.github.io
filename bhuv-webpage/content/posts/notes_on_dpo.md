@@ -9,7 +9,7 @@ tags = [
 +++
 
 <!-- # Direct Preference Optimisation: Your LM is Secretly a Reward Model -->
-### Why we may need to optimize a model with a "preferential data":
+## Why we may need to optimize a model with a "preferential data":
 
 * want our AI coding assistant to understand common programming mistakes in order to correct them, nevertheless, when generating code, we would like to bias our model toward the high-quality coding ability present in its training data.
 * want our language model to be aware of a common misconception believed by 50% of people without the model itself believing in those misconceptions. In other words, we certainly do not want the model to claim this misconception to be true in 50% of queries about it!

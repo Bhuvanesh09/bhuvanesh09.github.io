@@ -382,3 +382,12 @@ article .highlight {
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* Hugo writes a colour into every word of code. These two are hard to read on the dark box. */
+.highlight [style*="#f92672"] {
+  color: var(--code-red) !important;
+}
+
+.highlight [style*="#75715e"] {
+  color: var(--code-comment) !important;
+}

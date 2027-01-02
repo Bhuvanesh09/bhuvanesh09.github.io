@@ -54,6 +54,10 @@
   --prose-th-borders: #d4d4d4;
   --prose-td-borders: #e5e5e5;
 
+  /* Code, where the two dimmest colours of Hugo's Monokai are too dark to read */
+  --code-red: #fb5590;
+  --code-comment: #9a957c;
+
   /* Notice boxes */
   --notice-text: #444;
   --notice-title-text: #171717;

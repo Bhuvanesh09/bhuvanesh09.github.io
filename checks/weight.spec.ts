@@ -4,6 +4,7 @@ import { gzipSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { watch } from "./exercise.ts";
 import { publicDir } from "./report.ts";
+import { tooHeavy } from "./weight.ts";
 
 const addresses = readFileSync(new URL("addresses.txt", import.meta.url), "utf8")
   .split("\n")
@@ -36,9 +37,7 @@ for (const address of addresses) {
     });
     await page.goto(address, { waitUntil: "networkidle" });
     await Promise.all(pending);
-    const files = [...sizes].toSorted(([, a], [, b]) => b - a).map(([name, size]) => `${Math.round(size / 1000)} KB ${name}`);
-    const total = [...sizes.values()].reduce((sum, size) => sum + size, 0);
-    console.log(`WEIGHT ${Math.round(total / 1000)} KB ${address} = ${files.slice(0, 6).join(", ")}`);
-    expect(total).toBeGreaterThan(0);
+    expect(sizes.size).toBeGreaterThan(1);
+    expect(tooHeavy(sizes)).toEqual([]);
   });
 }
