@@ -3,9 +3,10 @@
  * Based on the reset in Tailwind CSS (MIT), as shipped with the hugo-paper theme (MIT, licenses/hugo-paper.txt).
  */
 
+/* Made by fonts/trim_junicode.py, which says what was left out and how to put it back. */
 @font-face {
   font-family: "JunicodeVF";
-  src: url("../fonts/JunicodeVF-Roman.woff2") format("woff2");
+  src: url("../fonts/Junicode-Headings.woff2") format("woff2");
   font-weight: 700;
   font-stretch: 80%;
 }

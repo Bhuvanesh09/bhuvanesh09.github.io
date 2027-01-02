@@ -31,7 +31,7 @@ Tokens are the fundamental units processed by LLMs, encompassing words or subwor
 <!---->
 <!-- When deploying Large Language Models (LLMs) for tasks such as text generation, understanding and predicting latency is crucial for optimizing performance and cost. Latency in LLMs is influenced by both the number of input tokens (prompt length) and the number of output tokens (generated text). Given the causal nature of these models, we can break down the latency dependencies as follows: -->
 
-#### 1. Linear Dependence on Output Tokens
+### 1. Linear Dependence on Output Tokens
 
 {{< plotly json="/plots/output_dependency.json" height="600px" width="800px" >}}
 
@@ -46,7 +46,7 @@ This linear relationship is intuitive because generating each additional token r
 We also observe that the slope itself of the linearity between latency and output tokens  is also increasing with increase in number of input tokens. This leads us to the next dependancy.
 {{< /notice >}}
 
-#### 2. Linear Dependence on Input Tokens
+### 2. Linear Dependence on Input Tokens
 
 In addition to output tokens, the latency for generating each output token is also dependent on the number of input tokens. This is due to the attention mechanism in LLMs, where each new token generation step involves attending to the entire input sequence. Consequently, the latency per output token ($ \text{Latency per token} $) scales linearly with the number of input tokens (assuming that the number of output tokens is relatively small compared to the input tokens):
 
@@ -59,7 +59,7 @@ Here,  $k_2$ is a constant that encapsulates the latency contribution from each 
 
 {{< plotly json="/plots/input_dependency.json" height="600px" width="800px" >}}
 
-#### Combining Dependencies: A Hyperbolic Relationship
+### Combining Dependencies: A Hyperbolic Relationship
 
 The linear dependencies on both input and output token counts suggest that latency is a function of the product of these two variables. To capture this interaction, we try to fit a hyperbolic model:
 
@@ -75,7 +75,7 @@ $ c $ is a constant that combines $ k_1 $ and $ k_2 $
 
 This hyperbolic function effectively models the combined impact of input and output token lengths on latency. By fitting this model to empirical data, we can accurately predict latency under varying conditions of token lengths, facilitating better resource allocation and cost management in LLM deployments.
 
-#### Predictive Modeling of Latency
+### Predictive Modeling of Latency
 
 A hyperbolic curve was fitted to model latency based on input and output token lengths. The model achieved a **Root Mean Squared Error (RMSE) of 0.01 seconds**!, demonstrating high accuracy in predicting latency across various token lengths.
 
@@ -131,7 +131,7 @@ The extended model now contains the num semaphore as well as part of the trainin
 Now we have a model that can predict the latency of the system given the input tokens, output tokens and the number of semaphore. But we need to understand how the throughput of the system is affected by these parameters. Throughput in tokens per second can easily be calculated by the formula: 
 $$ \boxed{\text{Throughput} = \text{Mean output tokens per call} \times \frac{\text{Semaphores}}{\text{Latency}}} $$.
 
-#### Handling In-Flight Batching
+### Handling In-Flight Batching
 
 Managing multiple simultaneous requests (in-flight batching) introduces complexity in maintaining low latency and high throughput. Semaphore counts, which determine the number of concurrent requests, play a critical role in this balance. Having a higher semaphore could lead to higher throughput since more number of sequences are processed together albeit at the cost of lantecy. Going to the extremes and overloading the system with too many concurrent requests can lead to increased latency and also reduced throughput efficiency.
 

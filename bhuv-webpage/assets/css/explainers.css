@@ -1,9 +1,8 @@
 /* The look every explainer shares. */
 @font-face {
   font-family: "Junicode Math";
-  src: url("../fonts/JunicodeVF-Roman.woff2") format("woff2");
+  src: url("../fonts/Junicode-Maths.woff2") format("woff2");
   font-weight: 300 700;
-  font-stretch: 75% 125%;
   font-display: swap;
 }
 .xp {
