@@ -1,0 +1,32 @@
+# Opens pull requests when a pinned tool has a newer version. Nothing merges by itself.
+# It can't see Hugo, Node, or the Plotly and KaTeX links in the templates.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /checks
+    schedule:
+      interval: weekly
+    # A bad release is usually withdrawn within days.
+    cooldown:
+      default-days: 7
+    # Small updates come together. Each major version gets its own pull request.
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+    ignore:
+      # These types describe the Node version in checks.yaml, so they move with it.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      # The checks don't use these two, so a green run says nothing about them.
+      publishing:
+        patterns: [actions/upload-pages-artifact, actions/deploy-pages]
+      checks:
+        patterns: ["*"]

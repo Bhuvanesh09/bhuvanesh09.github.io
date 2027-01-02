@@ -1,9 +1,9 @@
-bhuv-webpage/public/**
-ContextAnimation/MatrixMultiplication/Media/**
-ContextAnimation/MatrixMultiplication/__pycache__/**
-bhuv-webpage/.vscode/settings.json
-**/.DS_Store
 .DS_Store
-bhuv-webpage/content/posts/.DS_Store
-bhuv-webpage/resources/**
-**/__pycache__/**
+bhuv-webpage/public/
+bhuv-webpage/resources/
+bhuv-webpage/.vscode/settings.json
+
+# What Python, Jupyter and Manim leave behind
+__pycache__/
+.ipynb_checkpoints/
+ContextAnimation/**/[Mm]edia/
