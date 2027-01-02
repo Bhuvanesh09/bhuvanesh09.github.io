@@ -33,7 +33,20 @@
       // Light unless the reader chose dark here before, whatever their system prefers.
       setDark(localStorage.getItem("dark") === "true");
       themeToggle.addEventListener("click", () => setDark(!root.classList.contains("dark")));
-      menuToggle.addEventListener("click", () => menuToggle.setAttribute("aria-expanded", String(root.classList.toggle("open"))));
+
+      // The open phone menu covers the page, so Tab and screen readers stay out of what is behind it.
+      const setOpen = (open) => {
+        root.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        for (const part of document.querySelectorAll("main, .site-footer")) part.inert = open;
+      };
+      menuToggle.addEventListener("click", () => setOpen(!root.classList.contains("open")));
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !root.classList.contains("open")) return;
+        setOpen(false);
+        menuToggle.focus();
+      });
+      matchMedia("(min-width: 1024px)").addEventListener("change", () => setOpen(false));
 
       // Colours change without fading while the page first draws.
       setTimeout(() => root.classList.remove("not-ready"), 10);

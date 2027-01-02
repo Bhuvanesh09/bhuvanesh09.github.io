@@ -44,4 +44,10 @@ for (const [mode, colours] of [
       assert.ok(ratio >= 4.5, `--${name} on --paper is ${ratio.toFixed(2)} to 1, it needs 4.5. Change it in assets/css/colours.css`);
     }
   });
+  test(`notice titles are readable on their bars in ${mode} mode`, () => {
+    for (const kind of ["note", "info", "tip", "warning"]) {
+      const ratio = contrast(colours.get("notice-title-text") ?? "", colours.get(`notice-${kind}`) ?? "");
+      assert.ok(ratio >= 4.5, `--notice-title-text on --notice-${kind} is ${ratio.toFixed(2)} to 1, it needs 4.5`);
+    }
+  });
 }

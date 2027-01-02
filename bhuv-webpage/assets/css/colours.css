@@ -19,7 +19,7 @@
   --button: #000;
   --button-text: #fff;
   --default-border: #e5e7eb;
-  --featured: #ff3b2d;
+  --featured: #c9281b;
 
   /* Fills and lines in drawings and plots, in the order plots use them. Too light for text on paper. */
   --blue: #4a90c0;
@@ -56,14 +56,14 @@
 
   /* Notice boxes */
   --notice-text: #444;
-  --notice-title-text: #fff;
+  --notice-title-text: #171717;
   --notice-note: #6be;
   --notice-note-bg: #e7f2fa;
   --notice-info: #fb7;
   --notice-info-bg: #fec;
   --notice-tip: #5a5;
   --notice-tip-bg: #efe;
-  --notice-warning: #c33;
+  --notice-warning: #e77;
   --notice-warning-bg: #fee;
 }
 
@@ -80,6 +80,7 @@
   --shade-hover: rgb(255 255 255 / 3%);
   --button: #fff;
   --button-text: #000;
+  --featured: #ff3b2d;
 
   --blue-t: #8fc3e6;
   --orange-t: #ffc078;
@@ -105,6 +106,7 @@
   --prose-td-borders: #404040;
 
   --notice-text: #ddd;
+  --notice-title-text: #fff;
   --notice-note: #069;
   --notice-note-bg: #023;
   --notice-info: #a50;

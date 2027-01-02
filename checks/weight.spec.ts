@@ -16,6 +16,8 @@ function sizeOnPages(path: string): number {
   return /\.(html|css|js|json|svg|xml)$/.test(file) ? gzipSync(readFileSync(file)).length : statSync(file).size;
 }
 
+test.skip(({ isMobile }) => isMobile, "phones get the same files");
+
 for (const address of addresses) {
   test(`${address} is light enough`, async ({ page, baseURL }) => {
     await watch(page);

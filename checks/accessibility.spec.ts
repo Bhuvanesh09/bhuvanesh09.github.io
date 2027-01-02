@@ -8,13 +8,15 @@ const addresses = readFileSync(new URL("addresses.txt", import.meta.url), "utf8"
   .split("\n")
   .filter(Boolean);
 
+/** How long to wait until colours have stopped fading, in milliseconds. */
+const fade = 300;
+
 /** Opens a page and waits until scripts have drawn it. */
-async function open(page: Page, address: string, dark = false): Promise<void> {
+async function open(page: Page, address: string): Promise<void> {
   await watch(page); // keeps the analytics tag out
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript((isDark) => localStorage.setItem("dark", String(isDark)), dark);
   await page.goto(address, { waitUntil: "networkidle" });
-  await page.waitForTimeout(300); // let the colours stop fading
+  await page.waitForTimeout(fade);
 }
 
 /** What axe finds wrong, one line for each element: the rule, where, and what to do. https://dequeuniversity.com/rules/axe */
@@ -25,13 +27,15 @@ async function problems(page: Page): Promise<string[]> {
   );
 }
 
-for (const dark of [false, true]) {
-  for (const address of addresses) {
-    test(`${address} can be read by everyone${dark ? " (dark)" : ""}`, async ({ page }) => {
-      await open(page, address, dark);
-      expect(await problems(page)).toEqual([]);
-    });
-  }
+for (const address of addresses) {
+  test(`${address} can be read by everyone`, async ({ page }) => {
+    await open(page, address);
+    const light = await problems(page);
+    await page.getByRole("button", { name: "Dark mode" }).click();
+    await page.waitForTimeout(fade);
+    const dark = await problems(page);
+    expect({ light, dark }).toEqual({ light: [], dark: [] });
+  });
 }
 
 /** Runs in the page before its own scripts, and remembers which elements react to a mouse or a finger. */
@@ -108,3 +112,23 @@ for (const address of addresses) {
     }
   });
 }
+
+test("the phone menu works without a mouse", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 840 });
+  await open(page, "/");
+  const menu = page.getByRole("button", { name: "Menu" });
+  const about = page.getByRole("link", { name: "About", exact: true });
+  await expect(about).toBeHidden();
+
+  await menu.press("Enter");
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  expect(await problems(page)).toEqual([]);
+  await page.keyboard.press("Tab");
+  await expect(about).toBeFocused();
+  await expect(page.locator("main"), "the page behind the menu is out of reach").toHaveAttribute("inert");
+
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(about).toBeHidden();
+  await expect(page.locator("main")).not.toHaveAttribute("inert");
+});
