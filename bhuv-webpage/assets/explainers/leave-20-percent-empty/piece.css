@@ -1,0 +1,85 @@
+.xp .desks {
+  position: relative;
+  height: 21rem;
+}
+.xp .desks > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* labels sit over the canvas as HTML, because canvas text can't ask for lining figures */
+.xp .tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--math);
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.xp .tag.count {
+  left: auto;
+  right: 0;
+}
+.xp .tag.second {
+  top: 52%;
+}
+.xp .wait {
+  color: var(--soft);
+}
+.xp .hit {
+  color: var(--green-t);
+}
+.xp .miss {
+  color: var(--red-t);
+}
+.xp .total {
+  position: relative;
+  min-height: 23rem;
+}
+.xp .total > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.xp .you {
+  color: var(--purple-t);
+  white-space: nowrap;
+}
+.xp .live {
+  align-self: start;
+  margin: 0.4rem 0 0;
+}
+.xp .ahead {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+.xp .ahead > div {
+  display: grid;
+  grid-template-columns: 6.4rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: baseline;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.xp .ahead span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.xp .ahead i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+@media (max-width: 720px) {
+  .xp .desks {
+    height: 19rem;
+  }
+  .xp .total {
+    min-height: 18rem;
+  }
+}
